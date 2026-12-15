@@ -3,7 +3,7 @@
     "message": "Pay2GPT Connect"
   },
   "description": {
-    "message": "ChatGPT hesabınızı Pay2GPT siparişine tek tıkla bağlayın. Session yalnızca pay2gpt.com'a veya panonuza gider."
+    "message": "ChatGPT planını, IP temizliğini ve 5s/7g kotalarını gör, web sayfalarını ve YouTube'u özetle, sohbetleri yerelde dışa aktar ve Pay2GPT siparişlerini tek tıkla bağla."
   },
   "site": {
     "message": "https://pay2gpt.com/tr"
@@ -87,5 +87,305 @@
   },
   "error_failed": {
     "message": "Session okunamadı. Tekrar deneyin."
+  },
+  "refresh": {
+    "message": "Durumu yenile"
+  },
+  "tab_radar": {
+    "message": "Durum & Kota"
+  },
+  "tab_web": {
+    "message": "Web Clipper"
+  },
+  "tab_vault": {
+    "message": "Sohbetler"
+  },
+  "account_signed_out": {
+    "message": "ChatGPT'ye giriş yapılmadı"
+  },
+  "account_signed_out_sub": {
+    "message": "Plan ve kotalar için chatgpt.com'a giriş yapın"
+  },
+  "account_challenge": {
+    "message": "Doğrulama gerekiyor"
+  },
+  "account_challenge_sub": {
+    "message": "chatgpt.com sekmesindeki kontrolü tamamlayın"
+  },
+  "plan_free": {
+    "message": "Free"
+  },
+  "plan_go": {
+    "message": "Go"
+  },
+  "plan_plus": {
+    "message": "Plus"
+  },
+  "plan_pro": {
+    "message": "Pro"
+  },
+  "plan_team": {
+    "message": "Team"
+  },
+  "plan_enterprise": {
+    "message": "Enterprise"
+  },
+  "plan_ios": {
+    "message": "iOS"
+  },
+  "plan_unknown": {
+    "message": "Bilinmiyor"
+  },
+  "expires_on": {
+    "message": "Bitiş $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "days_left": {
+    "message": "$DAYS$ gün kaldı",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "expired_today": {
+    "message": "Bugün bitiyor"
+  },
+  "delinquent_badge": {
+    "message": "Ödeme gecikmiş"
+  },
+  "source_web": {
+    "message": "Web"
+  },
+  "source_ios": {
+    "message": "App Store (iOS)"
+  },
+  "source_android": {
+    "message": "Google Play"
+  },
+  "source_none": {
+    "message": "Aktif plan yok"
+  },
+  "renew_on": {
+    "message": "Oto yenileme"
+  },
+  "renew_off": {
+    "message": "Süre sonunda biter"
+  },
+  "radar_title": {
+    "message": "IP Temizliği ve Düşüş Radarı"
+  },
+  "radar_pow_label": {
+    "message": "PoW / Düğüm Kalitesi"
+  },
+  "radar_model_label": {
+    "message": "Model Doğrulama"
+  },
+  "radar_status_clean": {
+    "message": "Temiz"
+  },
+  "radar_status_warn": {
+    "message": "Dikkat"
+  },
+  "radar_status_degraded": {
+    "message": "Düşürülmüş"
+  },
+  "radar_status_unknown": {
+    "message": "Bekleniyor"
+  },
+  "radar_waiting_hint": {
+    "message": "chatgpt.com'da 1 mesaj gönderin"
+  },
+  "radar_model_waiting": {
+    "message": "Yanıt bekleniyor"
+  },
+  "radar_model_match": {
+    "message": "MATCH"
+  },
+  "radar_model_routed": {
+    "message": "ROUTED"
+  },
+  "radar_pow_zeros": {
+    "message": "$COUNT$ sıfır",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_title": {
+    "message": "5s / 7g Canlı Kota ve Codex Credits"
+  },
+  "quota_5h": {
+    "message": "5s Penceresi"
+  },
+  "quota_7d": {
+    "message": "7g Penceresi"
+  },
+  "quota_used": {
+    "message": "kullanıldı"
+  },
+  "quota_reset_in": {
+    "message": "$TIME$ sonra sıfırlanır",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_limit_reached": {
+    "message": "Limite ulaşıldı"
+  },
+  "quota_credits_label": {
+    "message": "Codex Credits"
+  },
+  "quota_unlimited": {
+    "message": "Sınırsız"
+  },
+  "quota_reset_credits": {
+    "message": "+$COUNT$ ücretsiz sıfırlama",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_empty_hint": {
+    "message": "5s / 7g kullanımı ve Codex Credits için giriş yaparak chatgpt.com'u açın."
+  },
+  "cta_login_chatgpt": {
+    "message": "chatgpt.com'a giriş yap"
+  },
+  "cta_open_chatgpt_challenge": {
+    "message": "chatgpt.com'da doğrulamayı tamamla"
+  },
+  "cta_topup_codex": {
+    "message": "Codex Credits yükle"
+  },
+  "cta_renew_plan": {
+    "message": "Plus / Pro yenile"
+  },
+  "cta_open_plus": {
+    "message": "ChatGPT Plus al"
+  },
+  "cta_upgrade_plus": {
+    "message": "ChatGPT Plus'a yükselt"
+  },
+  "cta_open_orders": {
+    "message": "Siparişlerimi gör"
+  },
+  "ios_blocked_title": {
+    "message": "Mobil mağaza aboneliği aktif"
+  },
+  "ios_blocked_desc": {
+    "message": "App Store veya Google Play abonelikleri mevcut dönem bitene kadar web üzerinden yenilenemez."
+  },
+  "drawer_session": {
+    "message": "Telegram Botu / Manuel Session"
+  },
+  "web_intro": {
+    "message": "Ek AI ücreti yok — kendi ChatGPT Plus/Pro hesabınızı kullanır. Yalnızca tıkladığınızda aktif sekmeyi okur."
+  },
+  "clip_page_title": {
+    "message": "Bu sayfayı özetle"
+  },
+  "clip_page_desc": {
+    "message": "Ana noktaları çıkarıp ChatGPT'ye gönder"
+  },
+  "clip_yt_title": {
+    "message": "YouTube altyazısını özetle"
+  },
+  "clip_yt_desc": {
+    "message": "Video altyazılarından düzenli özet oluştur"
+  },
+  "clip_sel_title": {
+    "message": "Seçimi açıkla / çevir"
+  },
+  "clip_sel_desc": {
+    "message": "Seçili metinde çalışır — sağ tık menüsü de desteklenir"
+  },
+  "clip_running": {
+    "message": "ChatGPT'ye gönderiliyor…"
+  },
+  "clip_sent": {
+    "message": "ChatGPT'ye gönderildi"
+  },
+  "error_unsupported_page": {
+    "message": "Bu sayfa okunamıyor. Normal bir web sayfasında deneyin."
+  },
+  "error_no_content": {
+    "message": "Bu sayfada okunabilir metin bulunamadı."
+  },
+  "error_no_transcript": {
+    "message": "Bu sekmede YouTube altyazısı bulunamadı."
+  },
+  "vault_export_title": {
+    "message": "Mevcut sohbeti dışa aktar"
+  },
+  "vault_export_sub": {
+    "message": "ChatGPT sekmenizden %100 yerel dışa aktarım"
+  },
+  "export_md": {
+    "message": "Markdown"
+  },
+  "export_png": {
+    "message": "Uzun Görsel"
+  },
+  "export_json": {
+    "message": "JSON"
+  },
+  "export_running": {
+    "message": "Sohbet dışa aktarılıyor…"
+  },
+  "export_done": {
+    "message": "Dışa aktarma başlatıldı"
+  },
+  "error_no_chatgpt_tab": {
+    "message": "Önce chatgpt.com'da bir sohbet açın."
+  },
+  "vault_folders_title": {
+    "message": "Yerel Klasörler ve Toplu Silme"
+  },
+  "vault_folder_count": {
+    "message": "$COUNT$ klasör",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "vault_open_drawer": {
+    "message": "ChatGPT'de paneli aç"
+  },
+  "vault_drawer_opened": {
+    "message": "chatgpt.com'da açıldı"
+  },
+  "settings_title": {
+    "message": "ChatGPT Sayfa İyileştirmeleri"
+  },
+  "setting_hud": {
+    "message": "chatgpt.com'da HUD çubuğunu göster"
+  },
+  "setting_vault": {
+    "message": "Yerel klasörleri ve toplu araçları göster"
+  },
+  "setting_queue": {
+    "message": "Prompt kuyruğunu etkinleştir"
+  },
+  "menu_explain": {
+    "message": "Seçimi ChatGPT ile açıkla"
+  },
+  "menu_translate": {
+    "message": "Seçimi ChatGPT ile çevir"
+  },
+  "menu_summarize_page": {
+    "message": "Bu sayfayı ChatGPT ile özetle"
+  },
+  "menu_summarize_yt": {
+    "message": "Bu YouTube videosunu ChatGPT ile özetle"
   }
 }

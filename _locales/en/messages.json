@@ -3,7 +3,7 @@
     "message": "Pay2GPT Connect"
   },
   "description": {
-    "message": "Connect your ChatGPT account to a Pay2GPT order in one click. The Session goes only to pay2gpt.com or your clipboard."
+    "message": "Check ChatGPT plan, IP purity & 5h/7d quota, summarize pages & YouTube, export chats locally, and connect Pay2GPT orders in one click."
   },
   "site": {
     "message": "https://pay2gpt.com/en"
@@ -87,5 +87,305 @@
   },
   "error_failed": {
     "message": "Could not read the Session. Try again."
+  },
+  "refresh": {
+    "message": "Refresh status"
+  },
+  "tab_radar": {
+    "message": "Status & Quota"
+  },
+  "tab_web": {
+    "message": "Web Clipper"
+  },
+  "tab_vault": {
+    "message": "Chat Tools"
+  },
+  "account_signed_out": {
+    "message": "Not signed in to ChatGPT"
+  },
+  "account_signed_out_sub": {
+    "message": "Sign in at chatgpt.com to check plan & quota"
+  },
+  "account_challenge": {
+    "message": "Verification needed"
+  },
+  "account_challenge_sub": {
+    "message": "Finish the security check on chatgpt.com"
+  },
+  "plan_free": {
+    "message": "Free"
+  },
+  "plan_go": {
+    "message": "Go"
+  },
+  "plan_plus": {
+    "message": "Plus"
+  },
+  "plan_pro": {
+    "message": "Pro"
+  },
+  "plan_team": {
+    "message": "Team"
+  },
+  "plan_enterprise": {
+    "message": "Enterprise"
+  },
+  "plan_ios": {
+    "message": "iOS"
+  },
+  "plan_unknown": {
+    "message": "Unknown"
+  },
+  "expires_on": {
+    "message": "Expires $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "days_left": {
+    "message": "$DAYS$d left",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "expired_today": {
+    "message": "Expires today"
+  },
+  "delinquent_badge": {
+    "message": "Past due"
+  },
+  "source_web": {
+    "message": "Web"
+  },
+  "source_ios": {
+    "message": "App Store (iOS)"
+  },
+  "source_android": {
+    "message": "Google Play"
+  },
+  "source_none": {
+    "message": "No active plan"
+  },
+  "renew_on": {
+    "message": "Auto-renew on"
+  },
+  "renew_off": {
+    "message": "Ends on expiry"
+  },
+  "radar_title": {
+    "message": "IP Purity & Degrade Radar"
+  },
+  "radar_pow_label": {
+    "message": "PoW / Node Quality"
+  },
+  "radar_model_label": {
+    "message": "Model Verification"
+  },
+  "radar_status_clean": {
+    "message": "Clean"
+  },
+  "radar_status_warn": {
+    "message": "Caution"
+  },
+  "radar_status_degraded": {
+    "message": "Degraded"
+  },
+  "radar_status_unknown": {
+    "message": "Waiting"
+  },
+  "radar_waiting_hint": {
+    "message": "Send 1 chat on chatgpt.com"
+  },
+  "radar_model_waiting": {
+    "message": "Waiting for reply"
+  },
+  "radar_model_match": {
+    "message": "MATCH"
+  },
+  "radar_model_routed": {
+    "message": "ROUTED"
+  },
+  "radar_pow_zeros": {
+    "message": "$COUNT$ zeros",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_title": {
+    "message": "Live Quota & Codex Credits"
+  },
+  "quota_5h": {
+    "message": "5h Window"
+  },
+  "quota_7d": {
+    "message": "7d Window"
+  },
+  "quota_used": {
+    "message": "used"
+  },
+  "quota_reset_in": {
+    "message": "Resets in $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_limit_reached": {
+    "message": "Limit reached"
+  },
+  "quota_credits_label": {
+    "message": "Codex Credits"
+  },
+  "quota_unlimited": {
+    "message": "Unlimited"
+  },
+  "quota_reset_credits": {
+    "message": "+$COUNT$ free reset",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_empty_hint": {
+    "message": "Open chatgpt.com while signed in to load 5h / 7d usage and Codex Credits."
+  },
+  "cta_login_chatgpt": {
+    "message": "Sign in to chatgpt.com"
+  },
+  "cta_open_chatgpt_challenge": {
+    "message": "Complete check on chatgpt.com"
+  },
+  "cta_topup_codex": {
+    "message": "Top up Codex Credits"
+  },
+  "cta_renew_plan": {
+    "message": "Renew Plus / Pro"
+  },
+  "cta_open_plus": {
+    "message": "Get ChatGPT Plus"
+  },
+  "cta_upgrade_plus": {
+    "message": "Upgrade to ChatGPT Plus"
+  },
+  "cta_open_orders": {
+    "message": "View my orders"
+  },
+  "ios_blocked_title": {
+    "message": "Mobile store subscription active"
+  },
+  "ios_blocked_desc": {
+    "message": "Subscriptions billed through App Store or Google Play cannot be recharged on the web until the current period expires."
+  },
+  "drawer_session": {
+    "message": "Telegram Bot / Manual Session"
+  },
+  "web_intro": {
+    "message": "Zero extra AI fee — uses your own ChatGPT Plus/Pro. Only reads the active tab when you click."
+  },
+  "clip_page_title": {
+    "message": "Summarize current page"
+  },
+  "clip_page_desc": {
+    "message": "Extract key takeaways and send to ChatGPT"
+  },
+  "clip_yt_title": {
+    "message": "Summarize YouTube transcript"
+  },
+  "clip_yt_desc": {
+    "message": "Pull video captions into a structured summary"
+  },
+  "clip_sel_title": {
+    "message": "Explain / translate selection"
+  },
+  "clip_sel_desc": {
+    "message": "Works on selected text — right-click menu works everywhere too"
+  },
+  "clip_running": {
+    "message": "Sending to ChatGPT…"
+  },
+  "clip_sent": {
+    "message": "Sent to ChatGPT"
+  },
+  "error_unsupported_page": {
+    "message": "This page cannot be read. Try a regular web page."
+  },
+  "error_no_content": {
+    "message": "No readable text found on this page."
+  },
+  "error_no_transcript": {
+    "message": "No YouTube transcript found on this tab."
+  },
+  "vault_export_title": {
+    "message": "Export current conversation"
+  },
+  "vault_export_sub": {
+    "message": "Parsed 100% locally from your ChatGPT tab"
+  },
+  "export_md": {
+    "message": "Markdown"
+  },
+  "export_png": {
+    "message": "Long Image"
+  },
+  "export_json": {
+    "message": "JSON"
+  },
+  "export_running": {
+    "message": "Exporting conversation…"
+  },
+  "export_done": {
+    "message": "Export started"
+  },
+  "error_no_chatgpt_tab": {
+    "message": "Open a conversation on chatgpt.com first."
+  },
+  "vault_folders_title": {
+    "message": "Local Folders & Bulk Delete"
+  },
+  "vault_folder_count": {
+    "message": "$COUNT$ folders",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "vault_open_drawer": {
+    "message": "Open drawer on ChatGPT"
+  },
+  "vault_drawer_opened": {
+    "message": "Opened on chatgpt.com"
+  },
+  "settings_title": {
+    "message": "ChatGPT Page Enhancements"
+  },
+  "setting_hud": {
+    "message": "Show HUD strip on chatgpt.com"
+  },
+  "setting_vault": {
+    "message": "Show Local Folders & Bulk tools"
+  },
+  "setting_queue": {
+    "message": "Enable Prompt Queue"
+  },
+  "menu_explain": {
+    "message": "Explain selection with ChatGPT"
+  },
+  "menu_translate": {
+    "message": "Translate selection with ChatGPT"
+  },
+  "menu_summarize_page": {
+    "message": "Summarize this page with ChatGPT"
+  },
+  "menu_summarize_yt": {
+    "message": "Summarize this YouTube video with ChatGPT"
   }
 }

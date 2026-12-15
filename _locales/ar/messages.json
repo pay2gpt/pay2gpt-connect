@@ -3,7 +3,7 @@
     "message": "Pay2GPT Connect"
   },
   "description": {
-    "message": "اربط حساب ChatGPT بطلب Pay2GPT بنقرة واحدة. تذهب الجلسة إلى pay2gpt.com أو الحافظة فقط."
+    "message": "تحقّق من خطة ChatGPT ونقاء الـ IP وحصص 5 ساعات/7 أيام، ولخّص الصفحات وفيديوهات YouTube، وصدّر المحادثات محليًا واربط طلبات Pay2GPT بنقرة واحدة."
   },
   "site": {
     "message": "https://pay2gpt.com/ar"
@@ -87,5 +87,305 @@
   },
   "error_failed": {
     "message": "تعذّرت قراءة الجلسة. حاول مجددًا."
+  },
+  "refresh": {
+    "message": "تحديث الحالة"
+  },
+  "tab_radar": {
+    "message": "الحالة والحصة"
+  },
+  "tab_web": {
+    "message": "ملخّص الويب"
+  },
+  "tab_vault": {
+    "message": "المحادثات"
+  },
+  "account_signed_out": {
+    "message": "غير مسجّل في ChatGPT"
+  },
+  "account_signed_out_sub": {
+    "message": "سجّل الدخول في chatgpt.com لعرض الخطة والحصة"
+  },
+  "account_challenge": {
+    "message": "يلزم التحقق"
+  },
+  "account_challenge_sub": {
+    "message": "أكمل التحقق الأمني على تبويب chatgpt.com"
+  },
+  "plan_free": {
+    "message": "Free"
+  },
+  "plan_go": {
+    "message": "Go"
+  },
+  "plan_plus": {
+    "message": "Plus"
+  },
+  "plan_pro": {
+    "message": "Pro"
+  },
+  "plan_team": {
+    "message": "Team"
+  },
+  "plan_enterprise": {
+    "message": "Enterprise"
+  },
+  "plan_ios": {
+    "message": "iOS"
+  },
+  "plan_unknown": {
+    "message": "غير معروف"
+  },
+  "expires_on": {
+    "message": "ينتهي في $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "days_left": {
+    "message": "متبقي $DAYS$ يوم",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "expired_today": {
+    "message": "ينتهي اليوم"
+  },
+  "delinquent_badge": {
+    "message": "متأخر السداد"
+  },
+  "source_web": {
+    "message": "الويب"
+  },
+  "source_ios": {
+    "message": "App Store (iOS)"
+  },
+  "source_android": {
+    "message": "Google Play"
+  },
+  "source_none": {
+    "message": "لا يوجد اشتراك"
+  },
+  "renew_on": {
+    "message": "تجديد تلقائي"
+  },
+  "renew_off": {
+    "message": "ينتهي بانتهاء المدة"
+  },
+  "radar_title": {
+    "message": "نقاء الـ IP ورادار التدهور"
+  },
+  "radar_pow_label": {
+    "message": "PoW / جودة العقدة"
+  },
+  "radar_model_label": {
+    "message": "التحقق من النموذج"
+  },
+  "radar_status_clean": {
+    "message": "نظيف"
+  },
+  "radar_status_warn": {
+    "message": "تنبيه"
+  },
+  "radar_status_degraded": {
+    "message": "منخفض"
+  },
+  "radar_status_unknown": {
+    "message": "بانتظار الفحص"
+  },
+  "radar_waiting_hint": {
+    "message": "أرسل رسالة واحدة على chatgpt.com"
+  },
+  "radar_model_waiting": {
+    "message": "بانتظار الرد"
+  },
+  "radar_model_match": {
+    "message": "MATCH"
+  },
+  "radar_model_routed": {
+    "message": "ROUTED"
+  },
+  "radar_pow_zeros": {
+    "message": "$COUNT$ أصفار",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_title": {
+    "message": "حصص 5س / 7أيام و Codex Credits"
+  },
+  "quota_5h": {
+    "message": "نافذة 5 ساعات"
+  },
+  "quota_7d": {
+    "message": "نافذة 7 أيام"
+  },
+  "quota_used": {
+    "message": "مستخدم"
+  },
+  "quota_reset_in": {
+    "message": "يتجدد خلال $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_limit_reached": {
+    "message": "تم بلوغ الحد"
+  },
+  "quota_credits_label": {
+    "message": "Codex Credits"
+  },
+  "quota_unlimited": {
+    "message": "غير محدود"
+  },
+  "quota_reset_credits": {
+    "message": "+$COUNT$ إعادة مجانية",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_empty_hint": {
+    "message": "افتح chatgpt.com وأنت مسجّل الدخول لتحميل حصص 5 ساعات / 7 أيام و Codex Credits."
+  },
+  "cta_login_chatgpt": {
+    "message": "تسجيل الدخول إلى chatgpt.com"
+  },
+  "cta_open_chatgpt_challenge": {
+    "message": "إكمال التحقق على chatgpt.com"
+  },
+  "cta_topup_codex": {
+    "message": "شحن Codex Credits"
+  },
+  "cta_renew_plan": {
+    "message": "تجديد Plus / Pro"
+  },
+  "cta_open_plus": {
+    "message": "اشترك في ChatGPT Plus"
+  },
+  "cta_upgrade_plus": {
+    "message": "الترقية إلى ChatGPT Plus"
+  },
+  "cta_open_orders": {
+    "message": "عرض طلباتي"
+  },
+  "ios_blocked_title": {
+    "message": "اشتراك متجر الهاتف نشط"
+  },
+  "ios_blocked_desc": {
+    "message": "الاشتراكات عبر App Store أو Google Play لا يمكن شحنها عبر الويب حتى انتهاء الفترة الحالية."
+  },
+  "drawer_session": {
+    "message": "بوت Telegram / استخراج Session يدويًا"
+  },
+  "web_intro": {
+    "message": "بدون رسوم ذكاء اصطناعي إضافية — يستخدم حسابك في ChatGPT Plus/Pro، ويقرأ التبويب الحالي فقط عند النقر."
+  },
+  "clip_page_title": {
+    "message": "تلخيص الصفحة الحالية"
+  },
+  "clip_page_desc": {
+    "message": "استخراج النقاط الأساسية وإرسالها إلى ChatGPT"
+  },
+  "clip_yt_title": {
+    "message": "تلخيص نص فيديو YouTube"
+  },
+  "clip_yt_desc": {
+    "message": "جلب ترجمة الفيديو وتحويلها لملخص منظم"
+  },
+  "clip_sel_title": {
+    "message": "شرح / ترجمة النص المحدد"
+  },
+  "clip_sel_desc": {
+    "message": "يعمل على النص المحدد ومتاح أيضًا من قائمة الزر الأيمن"
+  },
+  "clip_running": {
+    "message": "جارٍ الإرسال إلى ChatGPT…"
+  },
+  "clip_sent": {
+    "message": "تم الإرسال إلى ChatGPT"
+  },
+  "error_unsupported_page": {
+    "message": "لا يمكن قراءة هذه الصفحة. جرّب على صفحة ويب عادية."
+  },
+  "error_no_content": {
+    "message": "لم يُعثر على نص قابل للقراءة في هذه الصفحة."
+  },
+  "error_no_transcript": {
+    "message": "لم يُعثر على ترجمة YouTube في هذا التبويب."
+  },
+  "vault_export_title": {
+    "message": "تصدير المحادثة الحالية"
+  },
+  "vault_export_sub": {
+    "message": "معالجة محلية 100% من تبويب ChatGPT"
+  },
+  "export_md": {
+    "message": "Markdown"
+  },
+  "export_png": {
+    "message": "صورة طويلة"
+  },
+  "export_json": {
+    "message": "JSON"
+  },
+  "export_running": {
+    "message": "جارٍ تصدير المحادثة…"
+  },
+  "export_done": {
+    "message": "بدأ التصدير"
+  },
+  "error_no_chatgpt_tab": {
+    "message": "افتح محادثة على chatgpt.com أولًا."
+  },
+  "vault_folders_title": {
+    "message": "المجلدات المحلية والحذف الجماعي"
+  },
+  "vault_folder_count": {
+    "message": "$COUNT$ مجلدات",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "vault_open_drawer": {
+    "message": "فتح اللوحة في ChatGPT"
+  },
+  "vault_drawer_opened": {
+    "message": "تم الفتح على chatgpt.com"
+  },
+  "settings_title": {
+    "message": "تحسينات صفحة ChatGPT"
+  },
+  "setting_hud": {
+    "message": "إظهار شريط HUD على chatgpt.com"
+  },
+  "setting_vault": {
+    "message": "إظهار المجلدات المحلية وأدوات التنظيف"
+  },
+  "setting_queue": {
+    "message": "تفعيل قائمة انتظار الأوامر"
+  },
+  "menu_explain": {
+    "message": "شرح النص المحدد عبر ChatGPT"
+  },
+  "menu_translate": {
+    "message": "ترجمة النص المحدد عبر ChatGPT"
+  },
+  "menu_summarize_page": {
+    "message": "تلخيص هذه الصفحة عبر ChatGPT"
+  },
+  "menu_summarize_yt": {
+    "message": "تلخيص فيديو YouTube هذا عبر ChatGPT"
   }
 }

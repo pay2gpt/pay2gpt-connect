@@ -3,7 +3,7 @@
     "message": "Pay2GPT Connect"
   },
   "description": {
-    "message": "ChatGPT アカウントを Pay2GPT の注文にワンクリックで連携。Session は pay2gpt.com かクリップボードにだけ渡ります。"
+    "message": "ChatGPTのプラン、IP品質と5時間/7日間クォータを確認。ページやYouTubeの要約、チャットのローカル書き出し、Pay2GPT注文のワンクリック連携に対応。"
   },
   "site": {
     "message": "https://pay2gpt.com/ja"
@@ -87,5 +87,305 @@
   },
   "error_failed": {
     "message": "Session を読み取れませんでした。もう一度お試しください。"
+  },
+  "refresh": {
+    "message": "ステータスを更新"
+  },
+  "tab_radar": {
+    "message": "状態・クォータ"
+  },
+  "tab_web": {
+    "message": "Webクリッパー"
+  },
+  "tab_vault": {
+    "message": "チャット管理"
+  },
+  "account_signed_out": {
+    "message": "ChatGPTに未ログイン"
+  },
+  "account_signed_out_sub": {
+    "message": "chatgpt.comにログインしてプランと残量を確認"
+  },
+  "account_challenge": {
+    "message": "認証が必要です"
+  },
+  "account_challenge_sub": {
+    "message": "chatgpt.comのタブで確認を完了してください"
+  },
+  "plan_free": {
+    "message": "Free"
+  },
+  "plan_go": {
+    "message": "Go"
+  },
+  "plan_plus": {
+    "message": "Plus"
+  },
+  "plan_pro": {
+    "message": "Pro"
+  },
+  "plan_team": {
+    "message": "Team"
+  },
+  "plan_enterprise": {
+    "message": "Enterprise"
+  },
+  "plan_ios": {
+    "message": "iOS"
+  },
+  "plan_unknown": {
+    "message": "不明"
+  },
+  "expires_on": {
+    "message": "期限 $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "days_left": {
+    "message": "残り$DAYS$日",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "expired_today": {
+    "message": "本日期限"
+  },
+  "delinquent_badge": {
+    "message": "支払い遅延"
+  },
+  "source_web": {
+    "message": "Web"
+  },
+  "source_ios": {
+    "message": "App Store (iOS)"
+  },
+  "source_android": {
+    "message": "Google Play"
+  },
+  "source_none": {
+    "message": "未契約"
+  },
+  "renew_on": {
+    "message": "自動更新オン"
+  },
+  "renew_off": {
+    "message": "期限で終了"
+  },
+  "radar_title": {
+    "message": "IP品質・ダウングレード監視"
+  },
+  "radar_pow_label": {
+    "message": "PoW / ノード品質"
+  },
+  "radar_model_label": {
+    "message": "実モデル照合"
+  },
+  "radar_status_clean": {
+    "message": "良好"
+  },
+  "radar_status_warn": {
+    "message": "注意"
+  },
+  "radar_status_degraded": {
+    "message": "低下"
+  },
+  "radar_status_unknown": {
+    "message": "待機中"
+  },
+  "radar_waiting_hint": {
+    "message": "chatgpt.comで1回送信してください"
+  },
+  "radar_model_waiting": {
+    "message": "応答待ち"
+  },
+  "radar_model_match": {
+    "message": "MATCH"
+  },
+  "radar_model_routed": {
+    "message": "ROUTED"
+  },
+  "radar_pow_zeros": {
+    "message": "先頭0×$COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_title": {
+    "message": "5時間 / 7日間クォータ & Codex Credits"
+  },
+  "quota_5h": {
+    "message": "5時間枠"
+  },
+  "quota_7d": {
+    "message": "7日間枠"
+  },
+  "quota_used": {
+    "message": "使用済み"
+  },
+  "quota_reset_in": {
+    "message": "$TIME$後にリセット",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_limit_reached": {
+    "message": "上限到達"
+  },
+  "quota_credits_label": {
+    "message": "Codex Credits"
+  },
+  "quota_unlimited": {
+    "message": "無制限"
+  },
+  "quota_reset_credits": {
+    "message": "無料リセット×$COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_empty_hint": {
+    "message": "ログイン状態で chatgpt.com を開くと 5時間 / 7日間の使用量と Codex Credits が表示されます。"
+  },
+  "cta_login_chatgpt": {
+    "message": "chatgpt.com にログイン"
+  },
+  "cta_open_chatgpt_challenge": {
+    "message": "chatgpt.com で確認を完了"
+  },
+  "cta_topup_codex": {
+    "message": "Codex Credits をチャージ"
+  },
+  "cta_renew_plan": {
+    "message": "Plus / Pro を更新"
+  },
+  "cta_open_plus": {
+    "message": "ChatGPT Plus を申し込む"
+  },
+  "cta_upgrade_plus": {
+    "message": "ChatGPT Plus にアップグレード"
+  },
+  "cta_open_orders": {
+    "message": "注文履歴を見る"
+  },
+  "ios_blocked_title": {
+    "message": "アプリストア課金が有効です"
+  },
+  "ios_blocked_desc": {
+    "message": "App Store または Google Play 経由のサブスクリプションは、現在の期間が終了するまでWebからチャージできません。"
+  },
+  "drawer_session": {
+    "message": "Telegram Bot / 手動Session取得"
+  },
+  "web_intro": {
+    "message": "追加のAI課金なし。ご自身の ChatGPT Plus/Pro を使用し、クリック時のみ現在のタブを読み取ります。"
+  },
+  "clip_page_title": {
+    "message": "このページを要約"
+  },
+  "clip_page_desc": {
+    "message": "要点を抽出して ChatGPT に送信"
+  },
+  "clip_yt_title": {
+    "message": "YouTube字幕を要約"
+  },
+  "clip_yt_desc": {
+    "message": "動画の字幕から構造化された要約を作成"
+  },
+  "clip_sel_title": {
+    "message": "選択テキストを解説・翻訳"
+  },
+  "clip_sel_desc": {
+    "message": "選択した文章に対応（右クリックメニューからも利用可能）"
+  },
+  "clip_running": {
+    "message": "ChatGPT に送信中…"
+  },
+  "clip_sent": {
+    "message": "ChatGPT に送信しました"
+  },
+  "error_unsupported_page": {
+    "message": "このページは読み取れません。通常のWebページでお試しください。"
+  },
+  "error_no_content": {
+    "message": "読み取れるテキストが見つかりませんでした。"
+  },
+  "error_no_transcript": {
+    "message": "このタブで YouTube の字幕が見つかりませんでした。"
+  },
+  "vault_export_title": {
+    "message": "現在の会話をエクスポート"
+  },
+  "vault_export_sub": {
+    "message": "ChatGPTタブから100%ローカルで書き出し"
+  },
+  "export_md": {
+    "message": "Markdown"
+  },
+  "export_png": {
+    "message": "長画像"
+  },
+  "export_json": {
+    "message": "JSON"
+  },
+  "export_running": {
+    "message": "会話をエクスポート中…"
+  },
+  "export_done": {
+    "message": "書き出しを開始しました"
+  },
+  "error_no_chatgpt_tab": {
+    "message": "先に chatgpt.com で会話を開いてください。"
+  },
+  "vault_folders_title": {
+    "message": "ローカルフォルダ・一括削除"
+  },
+  "vault_folder_count": {
+    "message": "$COUNT$ フォルダ",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "vault_open_drawer": {
+    "message": "ChatGPTでドロワーを開く"
+  },
+  "vault_drawer_opened": {
+    "message": "chatgpt.com で開きました"
+  },
+  "settings_title": {
+    "message": "ChatGPT ページ拡張"
+  },
+  "setting_hud": {
+    "message": "chatgpt.com に HUD バーを表示"
+  },
+  "setting_vault": {
+    "message": "ローカルフォルダと一括削除を表示"
+  },
+  "setting_queue": {
+    "message": "プロンプトキューを有効にする"
+  },
+  "menu_explain": {
+    "message": "選択箇所を ChatGPT で解説"
+  },
+  "menu_translate": {
+    "message": "選択箇所を ChatGPT で翻訳"
+  },
+  "menu_summarize_page": {
+    "message": "このページを ChatGPT で要約"
+  },
+  "menu_summarize_yt": {
+    "message": "この YouTube 動画を ChatGPT で要約"
   }
 }

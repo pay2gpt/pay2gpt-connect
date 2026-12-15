@@ -10,57 +10,305 @@
   <header class="top">
     <a class="brand" data-site href="https://pay2gpt.com/" target="_blank" rel="noopener">
       <img src="icons/icon48.png" alt="">
-      <span>
+      <span class="brand-text">
         <span class="wm">Pay2<b>GPT</b></span>
-        <span class="tag">Connect · ChatGPT</span>
+        <span class="tag">Connect</span>
       </span>
     </a>
-    <a class="pill" data-site href="https://pay2gpt.com/" target="_blank" rel="noopener">
-      <span data-host>pay2gpt.com</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-    </a>
+    <div class="top-actions">
+      <button class="icon-btn" id="refreshBtn" type="button" data-i18n-title="refresh" aria-label="Refresh">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+      </button>
+      <a class="pill" data-site href="https://pay2gpt.com/" target="_blank" rel="noopener">
+        <span data-host>pay2gpt.com</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </div>
   </header>
 
+  <nav class="tabs-wrap" aria-label="Sections">
+    <div class="tabs" role="tablist">
+      <button class="tab active" id="tab-radar" type="button" role="tab" aria-selected="true" aria-controls="panel-radar" data-tab="radar" data-i18n="tab_radar"></button>
+      <button class="tab" id="tab-web" type="button" role="tab" aria-selected="false" aria-controls="panel-web" data-tab="web" data-i18n="tab_web"></button>
+      <button class="tab" id="tab-vault" type="button" role="tab" aria-selected="false" aria-controls="panel-vault" data-tab="vault" data-i18n="tab_vault"></button>
+    </div>
+  </nav>
+
   <main class="body">
-    <ol class="steps">
-      <li class="step" id="s1"><span class="n">1</span><div><b data-i18n="s1"></b><span class="d" data-i18n="s1d"></span></div></li>
-      <li class="step" id="s2"><span class="n">2</span><div><b data-i18n="s2"></b><span class="d" data-i18n="s2d"></span></div></li>
-      <li class="step" id="s3"><span class="n">3</span><div><b data-i18n="s3"></b><span class="d" data-i18n="s3d"></span></div></li>
-    </ol>
+    <!-- TAB 1: Status & Quota -->
+    <section class="panel" id="panel-radar" role="tabpanel" aria-labelledby="tab-radar">
+      <!-- Account Pass Card -->
+      <article class="card account-card" id="accountCard">
+        <div class="account-head">
+          <div class="avatar" id="avatar" aria-hidden="true">?</div>
+          <div class="account-id">
+            <div class="account-email" id="accountEmail" data-i18n="account_signed_out"></div>
+            <div class="account-sub" id="accountSub" data-i18n="account_signed_out_sub"></div>
+          </div>
+          <span class="plan-pill is-muted" id="planPill" data-i18n="plan_unknown"></span>
+        </div>
 
-    <div class="status" id="status" role="status" aria-live="polite"><span class="icon" id="statusIcon"></span><span id="statusText"></span></div>
+        <div class="account-meter" id="accountMeter" hidden>
+          <div class="meter-row">
+            <span class="meter-label" id="expiryLabel"></span>
+            <span class="meter-val" id="daysLeftLabel"></span>
+          </div>
+          <div class="bar-track" aria-hidden="true">
+            <div class="bar-fill is-ok" id="expiryBar" style="width:0%"></div>
+          </div>
+          <div class="meter-foot">
+            <span id="channelLabel"></span>
+            <span id="renewLabel"></span>
+          </div>
+        </div>
+      </article>
 
-    <div class="key" id="key">
-      <div class="key-head">
-        <span class="key-label" data-i18n="keyLabel"></span>
-        <button class="reveal" id="reveal" type="button" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-          <span id="revealText" data-i18n="show"></span>
+      <!-- IP Purity & Degrade Radar Card -->
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="radar_title"></h2>
+          <span class="badge is-muted" id="radarBadge" data-i18n="radar_status_unknown"></span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-tile">
+            <span class="stat-label" data-i18n="radar_pow_label"></span>
+            <div class="stat-val" id="powValue">
+              <span class="dot is-muted" id="powDot" aria-hidden="true"></span>
+              <span id="powText" data-i18n="radar_status_unknown"></span>
+            </div>
+            <div class="stat-sub mono" id="powSub" data-i18n="radar_waiting_hint"></div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label" data-i18n="radar_model_label"></span>
+            <div class="stat-val" id="modelValue">
+              <span class="dot is-muted" id="modelDot" aria-hidden="true"></span>
+              <span id="modelText">—</span>
+            </div>
+            <div class="stat-sub mono" id="modelSub" data-i18n="radar_model_waiting"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5h / 7d Live Quota & Codex Credits Card -->
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="quota_title"></h2>
+          <span class="badge is-bad" id="quotaLimitBadge" data-i18n="quota_limit_reached" hidden></span>
+        </div>
+
+        <div id="quotaGridWrap" hidden>
+          <div class="stat-grid">
+            <div class="stat-tile">
+              <div class="quota-top">
+                <span class="stat-label" data-i18n="quota_5h"></span>
+                <span class="quota-pct mono" id="q5Pct">—</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill is-ok" id="q5Bar" style="width:0%"></div>
+              </div>
+              <div class="stat-sub" id="q5Reset">—</div>
+            </div>
+            <div class="stat-tile">
+              <div class="quota-top">
+                <span class="stat-label" data-i18n="quota_7d"></span>
+                <span class="quota-pct mono" id="q7Pct">—</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill is-ok" id="q7Bar" style="width:0%"></div>
+              </div>
+              <div class="stat-sub" id="q7Reset">—</div>
+            </div>
+          </div>
+
+          <div class="credits-row" id="creditsRow" hidden>
+            <div class="credits-left">
+              <span class="credits-label" data-i18n="quota_credits_label"></span>
+              <span class="credits-val mono" id="creditsVal">—</span>
+            </div>
+            <span class="badge is-brand" id="resetCreditsBadge" hidden></span>
+          </div>
+        </div>
+
+        <p class="empty-hint" id="quotaEmptyHint" data-i18n="quota_empty_hint"></p>
+      </article>
+
+      <!-- Context-Smart Single Primary CTA -->
+      <div class="cta-wrap" id="ctaWrap">
+        <div class="alert-box is-bad" id="iosWarning" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+          <div>
+            <b data-i18n="ios_blocked_title"></b>
+            <p data-i18n="ios_blocked_desc"></p>
+          </div>
+        </div>
+        <button class="btn btn-brand" id="primaryCta" type="button">
+          <span id="primaryCtaText" data-i18n="cta_login_chatgpt"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </button>
       </div>
-      <div class="key-value masked" id="keyValue"></div>
-    </div>
 
-    <button class="btn btn-white" id="get" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></svg>
-      <span id="getText" data-i18n="get"></span>
-    </button>
+      <!-- Collapsible Drawer: Telegram Bot / Manual Session -->
+      <details class="drawer" id="sessionDrawer">
+        <summary class="drawer-head">
+          <span class="drawer-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></svg>
+            <span data-i18n="drawer_session"></span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
 
-    <div class="after" id="after">
-      <button class="btn btn-brand" id="bot" type="button">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5L18 6.3c.4-.3-.1-.5-.6-.2L6.2 13.2 1.4 11.7c-1-.3-1-1 .2-1.5l18.9-7.3c.9-.3 1.6.2 1.4 1.4Z"/></svg>
-        <span data-i18n="toBot"></span>
-      </button>
-      <button class="btn" id="download" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>
-        <span data-i18n="download"></span>
-      </button>
-      <button class="btn btn-small" id="copy" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-        <span id="copyText" data-i18n="copy"></span>
-      </button>
-    </div>
+        <div class="drawer-body">
+          <ol class="steps">
+            <li class="step" id="s1"><span class="n">1</span><div><b data-i18n="s1"></b><span class="d" data-i18n="s1d"></span></div></li>
+            <li class="step" id="s2"><span class="n">2</span><div><b data-i18n="s2"></b><span class="d" data-i18n="s2d"></span></div></li>
+            <li class="step" id="s3"><span class="n">3</span><div><b data-i18n="s3"></b><span class="d" data-i18n="s3d"></span></div></li>
+          </ol>
 
+          <div class="status" id="status" role="status" aria-live="polite"><span class="icon" id="statusIcon"></span><span id="statusText"></span></div>
+
+          <div class="key" id="key">
+            <div class="key-head">
+              <span class="key-label" data-i18n="keyLabel"></span>
+              <button class="reveal" id="reveal" type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span id="revealText" data-i18n="show"></span>
+              </button>
+            </div>
+            <div class="key-value masked" id="keyValue"></div>
+          </div>
+
+          <button class="btn btn-dark" id="get" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></svg>
+            <span id="getText" data-i18n="get"></span>
+          </button>
+
+          <div class="after" id="after">
+            <button class="btn btn-brand" id="bot" type="button">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5L18 6.3c.4-.3-.1-.5-.6-.2L6.2 13.2 1.4 11.7c-1-.3-1-1 .2-1.5l18.9-7.3c.9-.3 1.6.2 1.4 1.4Z"/></svg>
+              <span data-i18n="toBot"></span>
+            </button>
+            <div class="after-row">
+              <button class="btn btn-small" id="download" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>
+                <span data-i18n="download"></span>
+              </button>
+              <button class="btn btn-small" id="copy" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span id="copyText" data-i18n="copy"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- TAB 2: Web Clipper -->
+    <section class="panel" id="panel-web" role="tabpanel" aria-labelledby="tab-web" hidden>
+      <div class="info-banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p data-i18n="web_intro"></p>
+      </div>
+
+      <div class="action-list">
+        <button class="action-card" type="button" data-clip="summarize-page">
+          <span class="action-icon is-brand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          </span>
+          <span class="action-copy">
+            <b data-i18n="clip_page_title"></b>
+            <span data-i18n="clip_page_desc"></span>
+          </span>
+          <svg class="action-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+
+        <button class="action-card" type="button" data-clip="summarize-yt">
+          <span class="action-icon is-bad">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="action-copy">
+            <b data-i18n="clip_yt_title"></b>
+            <span data-i18n="clip_yt_desc"></span>
+          </span>
+          <svg class="action-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+
+        <button class="action-card" type="button" data-clip="explain">
+          <span class="action-icon is-gpt">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+          </span>
+          <span class="action-copy">
+            <b data-i18n="clip_sel_title"></b>
+            <span data-i18n="clip_sel_desc"></span>
+          </span>
+          <svg class="action-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="status" id="clipStatus" role="status" aria-live="polite"><span class="icon" id="clipStatusIcon"></span><span id="clipStatusText"></span></div>
+    </section>
+
+    <!-- TAB 3: Chat Tools -->
+    <section class="panel" id="panel-vault" role="tabpanel" aria-labelledby="tab-vault" hidden>
+      <!-- Quick Export -->
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="vault_export_title"></h2>
+        </div>
+        <p class="card-desc" data-i18n="vault_export_sub"></p>
+        <div class="export-grid">
+          <button class="export-btn" type="button" data-export="markdown">
+            <span class="export-ext mono">.md</span>
+            <span data-i18n="export_md"></span>
+          </button>
+          <button class="export-btn" type="button" data-export="png">
+            <span class="export-ext mono">.png</span>
+            <span data-i18n="export_png"></span>
+          </button>
+          <button class="export-btn" type="button" data-export="json">
+            <span class="export-ext mono">.json</span>
+            <span data-i18n="export_json"></span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Local Folders & Bulk Delete -->
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="vault_folders_title"></h2>
+          <span class="badge is-muted" id="folderCountBadge">0</span>
+        </div>
+        <button class="btn btn-small" id="openVaultBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span data-i18n="vault_open_drawer"></span>
+        </button>
+      </article>
+
+      <div class="status" id="vaultStatus" role="status" aria-live="polite"><span class="icon" id="vaultStatusIcon"></span><span id="vaultStatusText"></span></div>
+
+      <!-- Page Switches -->
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="settings_title"></h2>
+        </div>
+        <div class="toggle-list">
+          <label class="toggle-row" for="toggleHud">
+            <span data-i18n="setting_hud"></span>
+            <input class="switch" id="toggleHud" type="checkbox" role="switch" data-setting="hudVisible" checked>
+          </label>
+          <label class="toggle-row" for="toggleVault">
+            <span data-i18n="setting_vault"></span>
+            <input class="switch" id="toggleVault" type="checkbox" role="switch" data-setting="vaultVisible" checked>
+          </label>
+          <label class="toggle-row" for="toggleQueue">
+            <span data-i18n="setting_queue"></span>
+            <input class="switch" id="toggleQueue" type="checkbox" role="switch" data-setting="queueEnabled" checked>
+          </label>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="foot">
     <nav class="links">
       <a class="lnk" data-orders href="https://pay2gpt.com/orders" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
@@ -73,10 +321,11 @@
     </nav>
 
     <p class="note">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
       <span data-i18n="note"></span>
     </p>
-  </main>
-  <script src="popup.js"></script>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
 </body>
 </html>

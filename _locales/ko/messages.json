@@ -3,7 +3,7 @@
     "message": "Pay2GPT Connect"
   },
   "description": {
-    "message": "ChatGPT 계정을 Pay2GPT 주문에 한 번에 연결합니다. Session은 pay2gpt.com이나 클립보드로만 전달됩니다."
+    "message": "ChatGPT 플랜, IP 청정도 및 5시간/7일 사용량을 확인하고 웹·YouTube 요약, 로컬 대화 내보내기, Pay2GPT 원클릭 연결을 지원합니다."
   },
   "site": {
     "message": "https://pay2gpt.com/ko"
@@ -87,5 +87,305 @@
   },
   "error_failed": {
     "message": "Session을 읽지 못했습니다. 다시 시도하세요."
+  },
+  "refresh": {
+    "message": "상태 새로고침"
+  },
+  "tab_radar": {
+    "message": "상태·한도"
+  },
+  "tab_web": {
+    "message": "웹 클리퍼"
+  },
+  "tab_vault": {
+    "message": "대화 관리"
+  },
+  "account_signed_out": {
+    "message": "ChatGPT에 로그인되지 않음"
+  },
+  "account_signed_out_sub": {
+    "message": "chatgpt.com에 로그인하여 플랜과 한도를 확인하세요"
+  },
+  "account_challenge": {
+    "message": "보안 확인 필요"
+  },
+  "account_challenge_sub": {
+    "message": "chatgpt.com 탭에서 확인을 완료하세요"
+  },
+  "plan_free": {
+    "message": "Free"
+  },
+  "plan_go": {
+    "message": "Go"
+  },
+  "plan_plus": {
+    "message": "Plus"
+  },
+  "plan_pro": {
+    "message": "Pro"
+  },
+  "plan_team": {
+    "message": "Team"
+  },
+  "plan_enterprise": {
+    "message": "Enterprise"
+  },
+  "plan_ios": {
+    "message": "iOS"
+  },
+  "plan_unknown": {
+    "message": "알 수 없음"
+  },
+  "expires_on": {
+    "message": "만료 $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "days_left": {
+    "message": "$DAYS$일 남음",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "expired_today": {
+    "message": "오늘 만료"
+  },
+  "delinquent_badge": {
+    "message": "결제 연체"
+  },
+  "source_web": {
+    "message": "웹"
+  },
+  "source_ios": {
+    "message": "App Store (iOS)"
+  },
+  "source_android": {
+    "message": "Google Play"
+  },
+  "source_none": {
+    "message": "구독 없음"
+  },
+  "renew_on": {
+    "message": "자동 갱신"
+  },
+  "renew_off": {
+    "message": "만료 시 종료"
+  },
+  "radar_title": {
+    "message": "IP 청정도 및 성능 저하 레이더"
+  },
+  "radar_pow_label": {
+    "message": "PoW / 노드 품질"
+  },
+  "radar_model_label": {
+    "message": "실제 모델 확인"
+  },
+  "radar_status_clean": {
+    "message": "정상"
+  },
+  "radar_status_warn": {
+    "message": "주의"
+  },
+  "radar_status_degraded": {
+    "message": "저하됨"
+  },
+  "radar_status_unknown": {
+    "message": "대기 중"
+  },
+  "radar_waiting_hint": {
+    "message": "chatgpt.com에서 메시지를 한 번 보내세요"
+  },
+  "radar_model_waiting": {
+    "message": "응답 대기 중"
+  },
+  "radar_model_match": {
+    "message": "MATCH"
+  },
+  "radar_model_routed": {
+    "message": "ROUTED"
+  },
+  "radar_pow_zeros": {
+    "message": "0 × $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_title": {
+    "message": "5시간 / 7일 실시간 한도 & Codex Credits"
+  },
+  "quota_5h": {
+    "message": "5시간 창"
+  },
+  "quota_7d": {
+    "message": "7일 창"
+  },
+  "quota_used": {
+    "message": "사용됨"
+  },
+  "quota_reset_in": {
+    "message": "$TIME$ 후 초기화",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_limit_reached": {
+    "message": "한도 도달"
+  },
+  "quota_credits_label": {
+    "message": "Codex Credits"
+  },
+  "quota_unlimited": {
+    "message": "무제한"
+  },
+  "quota_reset_credits": {
+    "message": "무료 초기화 ×$COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_empty_hint": {
+    "message": "로그인 상태로 chatgpt.com을 열면 5시간 / 7일 사용량과 Codex Credits가 표시됩니다."
+  },
+  "cta_login_chatgpt": {
+    "message": "chatgpt.com 로그인"
+  },
+  "cta_open_chatgpt_challenge": {
+    "message": "chatgpt.com에서 확인 완료"
+  },
+  "cta_topup_codex": {
+    "message": "Codex Credits 충전"
+  },
+  "cta_renew_plan": {
+    "message": "Plus / Pro 갱신"
+  },
+  "cta_open_plus": {
+    "message": "ChatGPT Plus 시작하기"
+  },
+  "cta_upgrade_plus": {
+    "message": "ChatGPT Plus로 업그레이드"
+  },
+  "cta_open_orders": {
+    "message": "내 주문 보기"
+  },
+  "ios_blocked_title": {
+    "message": "모바일 스토어 구독 사용 중"
+  },
+  "ios_blocked_desc": {
+    "message": "App Store 또는 Google Play로 결제된 구독은 현재 기간이 끝날 때까지 웹에서 충전할 수 없습니다."
+  },
+  "drawer_session": {
+    "message": "Telegram 봇 / 수동 Session 추출"
+  },
+  "web_intro": {
+    "message": "추가 AI 구독료 없이 내 ChatGPT Plus/Pro를 그대로 사용합니다. 클릭 시에만 현재 탭을 읽습니다."
+  },
+  "clip_page_title": {
+    "message": "현재 웹페이지 요약"
+  },
+  "clip_page_desc": {
+    "message": "핵심 내용을 추출해 ChatGPT로 전송"
+  },
+  "clip_yt_title": {
+    "message": "YouTube 자막 요약"
+  },
+  "clip_yt_desc": {
+    "message": "영상 자막을 구조화된 요약으로 정리"
+  },
+  "clip_sel_title": {
+    "message": "선택한 텍스트 설명 / 번역"
+  },
+  "clip_sel_desc": {
+    "message": "드래그한 텍스트에 적용 (우클릭 메뉴도 지원)"
+  },
+  "clip_running": {
+    "message": "ChatGPT로 전송 중…"
+  },
+  "clip_sent": {
+    "message": "ChatGPT로 전송 완료"
+  },
+  "error_unsupported_page": {
+    "message": "이 페이지는 읽을 수 없습니다. 일반 웹페이지에서 시도하세요."
+  },
+  "error_no_content": {
+    "message": "이 페이지에서 읽을 수 있는 텍스트를 찾지 못했습니다."
+  },
+  "error_no_transcript": {
+    "message": "이 탭에서 YouTube 자막을 찾을 수 없습니다."
+  },
+  "vault_export_title": {
+    "message": "현재 대화 내보내기"
+  },
+  "vault_export_sub": {
+    "message": "ChatGPT 탭에서 100% 로컬로 변환"
+  },
+  "export_md": {
+    "message": "Markdown"
+  },
+  "export_png": {
+    "message": "긴 이미지"
+  },
+  "export_json": {
+    "message": "JSON"
+  },
+  "export_running": {
+    "message": "대화 내보내는 중…"
+  },
+  "export_done": {
+    "message": "내보내기가 시작되었습니다"
+  },
+  "error_no_chatgpt_tab": {
+    "message": "먼저 chatgpt.com에서 대화를 여세요."
+  },
+  "vault_folders_title": {
+    "message": "로컬 폴더 및 일괄 삭제"
+  },
+  "vault_folder_count": {
+    "message": "폴더 $COUNT$개",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "vault_open_drawer": {
+    "message": "ChatGPT에서 패널 열기"
+  },
+  "vault_drawer_opened": {
+    "message": "chatgpt.com에서 열렸습니다"
+  },
+  "settings_title": {
+    "message": "ChatGPT 페이지 기능"
+  },
+  "setting_hud": {
+    "message": "chatgpt.com에 HUD 바 표시"
+  },
+  "setting_vault": {
+    "message": "로컬 폴더 및 일괄 도구 표시"
+  },
+  "setting_queue": {
+    "message": "프롬프트 대기열 사용"
+  },
+  "menu_explain": {
+    "message": "ChatGPT로 선택 내용 설명"
+  },
+  "menu_translate": {
+    "message": "ChatGPT로 선택 내용 번역"
+  },
+  "menu_summarize_page": {
+    "message": "ChatGPT로 이 페이지 요약"
+  },
+  "menu_summarize_yt": {
+    "message": "ChatGPT로 이 YouTube 영상 요약"
   }
 }

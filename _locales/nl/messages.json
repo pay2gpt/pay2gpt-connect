@@ -3,7 +3,7 @@
     "message": "Pay2GPT Connect"
   },
   "description": {
-    "message": "Koppel je ChatGPT-account met één klik aan een Pay2GPT-bestelling. De Session gaat alleen naar pay2gpt.com of je klembord."
+    "message": "Bekijk je ChatGPT-abonnement, IP-kwaliteit en 5u/7d-limieten, vat pagina's & YouTube samen, exporteer chats lokaal en koppel Pay2GPT-bestellingen met één klik."
   },
   "site": {
     "message": "https://pay2gpt.com/nl"
@@ -87,5 +87,305 @@
   },
   "error_failed": {
     "message": "Session niet gelezen. Probeer het opnieuw."
+  },
+  "refresh": {
+    "message": "Status vernieuwen"
+  },
+  "tab_radar": {
+    "message": "Status & Limiet"
+  },
+  "tab_web": {
+    "message": "Web Clipper"
+  },
+  "tab_vault": {
+    "message": "Chattools"
+  },
+  "account_signed_out": {
+    "message": "Niet ingelogd bij ChatGPT"
+  },
+  "account_signed_out_sub": {
+    "message": "Log in op chatgpt.com voor abonnement & limieten"
+  },
+  "account_challenge": {
+    "message": "Verificatie vereist"
+  },
+  "account_challenge_sub": {
+    "message": "Voltooi de controle op chatgpt.com"
+  },
+  "plan_free": {
+    "message": "Free"
+  },
+  "plan_go": {
+    "message": "Go"
+  },
+  "plan_plus": {
+    "message": "Plus"
+  },
+  "plan_pro": {
+    "message": "Pro"
+  },
+  "plan_team": {
+    "message": "Team"
+  },
+  "plan_enterprise": {
+    "message": "Enterprise"
+  },
+  "plan_ios": {
+    "message": "iOS"
+  },
+  "plan_unknown": {
+    "message": "Onbekend"
+  },
+  "expires_on": {
+    "message": "Verloopt $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "days_left": {
+    "message": "Nog $DAYS$d",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "expired_today": {
+    "message": "Verloopt vandaag"
+  },
+  "delinquent_badge": {
+    "message": "Achterstallig"
+  },
+  "source_web": {
+    "message": "Web"
+  },
+  "source_ios": {
+    "message": "App Store (iOS)"
+  },
+  "source_android": {
+    "message": "Google Play"
+  },
+  "source_none": {
+    "message": "Geen abonnement"
+  },
+  "renew_on": {
+    "message": "Auto-verlengen"
+  },
+  "renew_off": {
+    "message": "Stopt na afloop"
+  },
+  "radar_title": {
+    "message": "IP-kwaliteit & Degrade-radar"
+  },
+  "radar_pow_label": {
+    "message": "PoW / Nodekwaliteit"
+  },
+  "radar_model_label": {
+    "message": "Modelcontrole"
+  },
+  "radar_status_clean": {
+    "message": "Schoon"
+  },
+  "radar_status_warn": {
+    "message": "Let op"
+  },
+  "radar_status_degraded": {
+    "message": "Verlaagd"
+  },
+  "radar_status_unknown": {
+    "message": "Wachten"
+  },
+  "radar_waiting_hint": {
+    "message": "Stuur 1 bericht op chatgpt.com"
+  },
+  "radar_model_waiting": {
+    "message": "Wacht op antwoord"
+  },
+  "radar_model_match": {
+    "message": "MATCH"
+  },
+  "radar_model_routed": {
+    "message": "ROUTED"
+  },
+  "radar_pow_zeros": {
+    "message": "$COUNT$ nullen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_title": {
+    "message": "Live limieten (5u / 7d) & Codex Credits"
+  },
+  "quota_5h": {
+    "message": "5u-venster"
+  },
+  "quota_7d": {
+    "message": "7d-venster"
+  },
+  "quota_used": {
+    "message": "gebruikt"
+  },
+  "quota_reset_in": {
+    "message": "Reset over $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_limit_reached": {
+    "message": "Limiet bereikt"
+  },
+  "quota_credits_label": {
+    "message": "Codex Credits"
+  },
+  "quota_unlimited": {
+    "message": "Onbeperkt"
+  },
+  "quota_reset_credits": {
+    "message": "+$COUNT$ gratis reset",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_empty_hint": {
+    "message": "Open chatgpt.com terwijl je bent ingelogd om 5u/7d-verbruik en Codex Credits te laden."
+  },
+  "cta_login_chatgpt": {
+    "message": "Inloggen op chatgpt.com"
+  },
+  "cta_open_chatgpt_challenge": {
+    "message": "Controle voltooien op chatgpt.com"
+  },
+  "cta_topup_codex": {
+    "message": "Codex Credits opwaarderen"
+  },
+  "cta_renew_plan": {
+    "message": "Plus / Pro verlengen"
+  },
+  "cta_open_plus": {
+    "message": "ChatGPT Plus nemen"
+  },
+  "cta_upgrade_plus": {
+    "message": "Upgraden naar ChatGPT Plus"
+  },
+  "cta_open_orders": {
+    "message": "Mijn bestellingen"
+  },
+  "ios_blocked_title": {
+    "message": "Mobiel store-abonnement actief"
+  },
+  "ios_blocked_desc": {
+    "message": "Abonnementen via App Store of Google Play kunnen pas na afloop van de huidige periode via het web worden opgeladen."
+  },
+  "drawer_session": {
+    "message": "Telegram-bot / Handmatige Session"
+  },
+  "web_intro": {
+    "message": "Geen extra AI-kosten — gebruikt je eigen ChatGPT Plus/Pro. Leest alleen het actieve tabblad bij klikken."
+  },
+  "clip_page_title": {
+    "message": "Huidige pagina samenvatten"
+  },
+  "clip_page_desc": {
+    "message": "Haal kernpunten eruit en stuur naar ChatGPT"
+  },
+  "clip_yt_title": {
+    "message": "YouTube-ondertitels samenvatten"
+  },
+  "clip_yt_desc": {
+    "message": "Zet video-ondertitels om in een overzichtelijke samenvatting"
+  },
+  "clip_sel_title": {
+    "message": "Selectie uitleggen / vertalen"
+  },
+  "clip_sel_desc": {
+    "message": "Werkt op geselecteerde tekst en via het rechtermuismenu"
+  },
+  "clip_running": {
+    "message": "Verzenden naar ChatGPT…"
+  },
+  "clip_sent": {
+    "message": "Verzonden naar ChatGPT"
+  },
+  "error_unsupported_page": {
+    "message": "Deze pagina kan niet worden gelezen. Probeer een gewone webpagina."
+  },
+  "error_no_content": {
+    "message": "Geen leesbare tekst gevonden op deze pagina."
+  },
+  "error_no_transcript": {
+    "message": "Geen YouTube-ondertitels gevonden op dit tabblad."
+  },
+  "vault_export_title": {
+    "message": "Huidige chat exporteren"
+  },
+  "vault_export_sub": {
+    "message": "100% lokaal vanuit je ChatGPT-tabblad"
+  },
+  "export_md": {
+    "message": "Markdown"
+  },
+  "export_png": {
+    "message": "Lange foto"
+  },
+  "export_json": {
+    "message": "JSON"
+  },
+  "export_running": {
+    "message": "Chat exporteren…"
+  },
+  "export_done": {
+    "message": "Export gestart"
+  },
+  "error_no_chatgpt_tab": {
+    "message": "Open eerst een gesprek op chatgpt.com."
+  },
+  "vault_folders_title": {
+    "message": "Lokale mappen & bulk verwijderen"
+  },
+  "vault_folder_count": {
+    "message": "$COUNT$ mappen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "vault_open_drawer": {
+    "message": "Zijpaneel openen in ChatGPT"
+  },
+  "vault_drawer_opened": {
+    "message": "Geopend op chatgpt.com"
+  },
+  "settings_title": {
+    "message": "ChatGPT-paginaverbeteringen"
+  },
+  "setting_hud": {
+    "message": "HUD-balk tonen op chatgpt.com"
+  },
+  "setting_vault": {
+    "message": "Lokale mappen & bulktools tonen"
+  },
+  "setting_queue": {
+    "message": "Prompt-wachtrij inschakelen"
+  },
+  "menu_explain": {
+    "message": "Selectie uitleggen met ChatGPT"
+  },
+  "menu_translate": {
+    "message": "Selectie vertalen met ChatGPT"
+  },
+  "menu_summarize_page": {
+    "message": "Deze pagina samenvatten met ChatGPT"
+  },
+  "menu_summarize_yt": {
+    "message": "Deze YouTube-video samenvatten met ChatGPT"
   }
 }

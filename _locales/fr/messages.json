@@ -3,7 +3,7 @@
     "message": "Pay2GPT Connect"
   },
   "description": {
-    "message": "Connectez votre compte ChatGPT à une commande Pay2GPT en un clic. La Session ne va qu’à pay2gpt.com ou au presse-papiers."
+    "message": "Vérifiez votre forfait ChatGPT, la pureté IP et les quotas 5h/7j, résumez pages et YouTube, exportez vos chats localement et connectez Pay2GPT en un clic."
   },
   "site": {
     "message": "https://pay2gpt.com/fr"
@@ -87,5 +87,305 @@
   },
   "error_failed": {
     "message": "Impossible de lire la Session. Réessayez."
+  },
+  "refresh": {
+    "message": "Actualiser le statut"
+  },
+  "tab_radar": {
+    "message": "Statut & Quotas"
+  },
+  "tab_web": {
+    "message": "Web Clipper"
+  },
+  "tab_vault": {
+    "message": "Outils Chat"
+  },
+  "account_signed_out": {
+    "message": "Non connecté à ChatGPT"
+  },
+  "account_signed_out_sub": {
+    "message": "Connectez-vous sur chatgpt.com pour voir le forfait"
+  },
+  "account_challenge": {
+    "message": "Vérification requise"
+  },
+  "account_challenge_sub": {
+    "message": "Terminez la vérification sur chatgpt.com"
+  },
+  "plan_free": {
+    "message": "Free"
+  },
+  "plan_go": {
+    "message": "Go"
+  },
+  "plan_plus": {
+    "message": "Plus"
+  },
+  "plan_pro": {
+    "message": "Pro"
+  },
+  "plan_team": {
+    "message": "Team"
+  },
+  "plan_enterprise": {
+    "message": "Enterprise"
+  },
+  "plan_ios": {
+    "message": "iOS"
+  },
+  "plan_unknown": {
+    "message": "Inconnu"
+  },
+  "expires_on": {
+    "message": "Expire le $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "days_left": {
+    "message": "$DAYS$ j rest.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "expired_today": {
+    "message": "Expire aujourd'hui"
+  },
+  "delinquent_badge": {
+    "message": "Impayé"
+  },
+  "source_web": {
+    "message": "Web"
+  },
+  "source_ios": {
+    "message": "App Store (iOS)"
+  },
+  "source_android": {
+    "message": "Google Play"
+  },
+  "source_none": {
+    "message": "Aucun forfait"
+  },
+  "renew_on": {
+    "message": "Renouvellement auto"
+  },
+  "renew_off": {
+    "message": "Fin à l'échéance"
+  },
+  "radar_title": {
+    "message": "Pureté IP & Radar de dégradation"
+  },
+  "radar_pow_label": {
+    "message": "PoW / Qualité IP"
+  },
+  "radar_model_label": {
+    "message": "Modèle réel"
+  },
+  "radar_status_clean": {
+    "message": "Propre"
+  },
+  "radar_status_warn": {
+    "message": "Prudence"
+  },
+  "radar_status_degraded": {
+    "message": "Dégradé"
+  },
+  "radar_status_unknown": {
+    "message": "En attente"
+  },
+  "radar_waiting_hint": {
+    "message": "Envoyez 1 message sur chatgpt.com"
+  },
+  "radar_model_waiting": {
+    "message": "En attente de réponse"
+  },
+  "radar_model_match": {
+    "message": "MATCH"
+  },
+  "radar_model_routed": {
+    "message": "ROUTED"
+  },
+  "radar_pow_zeros": {
+    "message": "$COUNT$ zéros",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_title": {
+    "message": "Quotas 5h / 7j & Codex Credits"
+  },
+  "quota_5h": {
+    "message": "Fenêtre 5h"
+  },
+  "quota_7d": {
+    "message": "Fenêtre 7j"
+  },
+  "quota_used": {
+    "message": "utilisé"
+  },
+  "quota_reset_in": {
+    "message": "Reset dans $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_limit_reached": {
+    "message": "Limite atteinte"
+  },
+  "quota_credits_label": {
+    "message": "Codex Credits"
+  },
+  "quota_unlimited": {
+    "message": "Illimité"
+  },
+  "quota_reset_credits": {
+    "message": "+$COUNT$ reset gratuit",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_empty_hint": {
+    "message": "Ouvrez chatgpt.com connecté pour charger vos quotas 5h / 7j et Codex Credits."
+  },
+  "cta_login_chatgpt": {
+    "message": "Se connecter à chatgpt.com"
+  },
+  "cta_open_chatgpt_challenge": {
+    "message": "Terminer la vérif sur chatgpt.com"
+  },
+  "cta_topup_codex": {
+    "message": "Recharger Codex Credits"
+  },
+  "cta_renew_plan": {
+    "message": "Renouveler Plus / Pro"
+  },
+  "cta_open_plus": {
+    "message": "Obtenir ChatGPT Plus"
+  },
+  "cta_upgrade_plus": {
+    "message": "Passer à ChatGPT Plus"
+  },
+  "cta_open_orders": {
+    "message": "Mes commandes"
+  },
+  "ios_blocked_title": {
+    "message": "Abonnement store mobile actif"
+  },
+  "ios_blocked_desc": {
+    "message": "Les abonnements App Store ou Google Play ne peuvent pas être rechargés sur le web avant la fin de la période en cours."
+  },
+  "drawer_session": {
+    "message": "Bot Telegram / Session manuelle"
+  },
+  "web_intro": {
+    "message": "Aucun frais IA supplémentaire — utilise votre propre ChatGPT Plus/Pro. Lit l'onglet actif uniquement au clic."
+  },
+  "clip_page_title": {
+    "message": "Résumer cette page"
+  },
+  "clip_page_desc": {
+    "message": "Extraire les points clés vers ChatGPT"
+  },
+  "clip_yt_title": {
+    "message": "Résumer la vidéo YouTube"
+  },
+  "clip_yt_desc": {
+    "message": "Récupérer les sous-titres en résumé structuré"
+  },
+  "clip_sel_title": {
+    "message": "Expliquer / traduire la sélection"
+  },
+  "clip_sel_desc": {
+    "message": "Sur texte sélectionné — aussi disponible via clic droit"
+  },
+  "clip_running": {
+    "message": "Envoi vers ChatGPT…"
+  },
+  "clip_sent": {
+    "message": "Envoyé à ChatGPT"
+  },
+  "error_unsupported_page": {
+    "message": "Impossible de lire cette page. Essayez sur une page web classique."
+  },
+  "error_no_content": {
+    "message": "Aucun texte lisible trouvé sur cette page."
+  },
+  "error_no_transcript": {
+    "message": "Aucun sous-titre YouTube trouvé dans cet onglet."
+  },
+  "vault_export_title": {
+    "message": "Exporter la conversation"
+  },
+  "vault_export_sub": {
+    "message": "100 % local depuis votre onglet ChatGPT"
+  },
+  "export_md": {
+    "message": "Markdown"
+  },
+  "export_png": {
+    "message": "Image longue"
+  },
+  "export_json": {
+    "message": "JSON"
+  },
+  "export_running": {
+    "message": "Exportation en cours…"
+  },
+  "export_done": {
+    "message": "Export lancé"
+  },
+  "error_no_chatgpt_tab": {
+    "message": "Ouvrez d'abord une conversation sur chatgpt.com."
+  },
+  "vault_folders_title": {
+    "message": "Dossiers locaux & suppression groupée"
+  },
+  "vault_folder_count": {
+    "message": "$COUNT$ dossiers",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "vault_open_drawer": {
+    "message": "Ouvrir le panneau sur ChatGPT"
+  },
+  "vault_drawer_opened": {
+    "message": "Ouvert sur chatgpt.com"
+  },
+  "settings_title": {
+    "message": "Options sur chatgpt.com"
+  },
+  "setting_hud": {
+    "message": "Afficher la barre HUD sur chatgpt.com"
+  },
+  "setting_vault": {
+    "message": "Afficher dossiers locaux & outils groupés"
+  },
+  "setting_queue": {
+    "message": "Activer la file de prompts"
+  },
+  "menu_explain": {
+    "message": "Expliquer la sélection avec ChatGPT"
+  },
+  "menu_translate": {
+    "message": "Traduire la sélection avec ChatGPT"
+  },
+  "menu_summarize_page": {
+    "message": "Résumer cette page avec ChatGPT"
+  },
+  "menu_summarize_yt": {
+    "message": "Résumer cette vidéo YouTube avec ChatGPT"
   }
 }

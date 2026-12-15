@@ -3,7 +3,7 @@
     "message": "Pay2GPT Connect"
   },
   "description": {
-    "message": "Подключите ChatGPT к заказу Pay2GPT в один клик. Сессия уходит только на pay2gpt.com или в буфер обмена."
+    "message": "Статус подписки ChatGPT, чистота IP и лимиты 5ч/7д, пересказ страниц и YouTube, локальный экспорт чатов и подключение заказов Pay2GPT в один клик."
   },
   "site": {
     "message": "https://ru.pay2gpt.com"
@@ -87,5 +87,305 @@
   },
   "error_failed": {
     "message": "Не удалось прочитать сессию. Повторите."
+  },
+  "refresh": {
+    "message": "Обновить статус"
+  },
+  "tab_radar": {
+    "message": "Статус и лимиты"
+  },
+  "tab_web": {
+    "message": "Веб-клиппер"
+  },
+  "tab_vault": {
+    "message": "Чаты"
+  },
+  "account_signed_out": {
+    "message": "Нет входа в ChatGPT"
+  },
+  "account_signed_out_sub": {
+    "message": "Войдите на chatgpt.com, чтобы увидеть тариф и лимиты"
+  },
+  "account_challenge": {
+    "message": "Нужна проверка"
+  },
+  "account_challenge_sub": {
+    "message": "Пройдите проверку на вкладке chatgpt.com"
+  },
+  "plan_free": {
+    "message": "Free"
+  },
+  "plan_go": {
+    "message": "Go"
+  },
+  "plan_plus": {
+    "message": "Plus"
+  },
+  "plan_pro": {
+    "message": "Pro"
+  },
+  "plan_team": {
+    "message": "Team"
+  },
+  "plan_enterprise": {
+    "message": "Enterprise"
+  },
+  "plan_ios": {
+    "message": "iOS"
+  },
+  "plan_unknown": {
+    "message": "Неизвестно"
+  },
+  "expires_on": {
+    "message": "До $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "days_left": {
+    "message": "Ост. $DAYS$ дн.",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "expired_today": {
+    "message": "Истекает сегодня"
+  },
+  "delinquent_badge": {
+    "message": "Просрочка"
+  },
+  "source_web": {
+    "message": "Веб"
+  },
+  "source_ios": {
+    "message": "App Store (iOS)"
+  },
+  "source_android": {
+    "message": "Google Play"
+  },
+  "source_none": {
+    "message": "Нет подписки"
+  },
+  "renew_on": {
+    "message": "Автопродление"
+  },
+  "renew_off": {
+    "message": "Без продления"
+  },
+  "radar_title": {
+    "message": "Чистота IP и радар даунгрейда"
+  },
+  "radar_pow_label": {
+    "message": "PoW / Качество IP"
+  },
+  "radar_model_label": {
+    "message": "Проверка модели"
+  },
+  "radar_status_clean": {
+    "message": "Чистый"
+  },
+  "radar_status_warn": {
+    "message": "Внимание"
+  },
+  "radar_status_degraded": {
+    "message": "Снижен"
+  },
+  "radar_status_unknown": {
+    "message": "Ожидание"
+  },
+  "radar_waiting_hint": {
+    "message": "Отправьте сообщение на chatgpt.com"
+  },
+  "radar_model_waiting": {
+    "message": "Ждём ответ модели"
+  },
+  "radar_model_match": {
+    "message": "MATCH"
+  },
+  "radar_model_routed": {
+    "message": "ROUTED"
+  },
+  "radar_pow_zeros": {
+    "message": "$COUNT$ нулей",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_title": {
+    "message": "Лимиты 5ч / 7д и Codex Credits"
+  },
+  "quota_5h": {
+    "message": "Окно 5 ч"
+  },
+  "quota_7d": {
+    "message": "Окно 7 д"
+  },
+  "quota_used": {
+    "message": "использовано"
+  },
+  "quota_reset_in": {
+    "message": "Сброс через $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_limit_reached": {
+    "message": "Лимит исчерпан"
+  },
+  "quota_credits_label": {
+    "message": "Codex Credits"
+  },
+  "quota_unlimited": {
+    "message": "Безлимит"
+  },
+  "quota_reset_credits": {
+    "message": "+$COUNT$ сброс",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_empty_hint": {
+    "message": "Откройте chatgpt.com под своим аккаунтом, чтобы загрузить лимиты 5ч / 7д и Codex Credits."
+  },
+  "cta_login_chatgpt": {
+    "message": "Войти на chatgpt.com"
+  },
+  "cta_open_chatgpt_challenge": {
+    "message": "Пройти проверку на chatgpt.com"
+  },
+  "cta_topup_codex": {
+    "message": "Пополнить Codex Credits"
+  },
+  "cta_renew_plan": {
+    "message": "Продлить Plus / Pro"
+  },
+  "cta_open_plus": {
+    "message": "Подключить ChatGPT Plus"
+  },
+  "cta_upgrade_plus": {
+    "message": "Перейти на ChatGPT Plus"
+  },
+  "cta_open_orders": {
+    "message": "Мои заказы"
+  },
+  "ios_blocked_title": {
+    "message": "Активна мобильная подписка"
+  },
+  "ios_blocked_desc": {
+    "message": "Подписки через App Store или Google Play нельзя пополнить на сайте до окончания текущего периода."
+  },
+  "drawer_session": {
+    "message": "Telegram-бот / Ручная Session"
+  },
+  "web_intro": {
+    "message": "Без доплат за ИИ — используется ваш ChatGPT Plus/Pro. Доступ к вкладке только по клику (activeTab)."
+  },
+  "clip_page_title": {
+    "message": "Пересказать страницу"
+  },
+  "clip_page_desc": {
+    "message": "Извлечь главное и отправить в ChatGPT"
+  },
+  "clip_yt_title": {
+    "message": "Пересказать YouTube"
+  },
+  "clip_yt_desc": {
+    "message": "Собрать субтитры видео в краткий конспект"
+  },
+  "clip_sel_title": {
+    "message": "Объяснить / перевести выделенное"
+  },
+  "clip_sel_desc": {
+    "message": "Работает с выделенным текстом и через контекстное меню"
+  },
+  "clip_running": {
+    "message": "Отправка в ChatGPT…"
+  },
+  "clip_sent": {
+    "message": "Отправлено в ChatGPT"
+  },
+  "error_unsupported_page": {
+    "message": "Эту страницу нельзя прочитать. Откройте обычный сайт."
+  },
+  "error_no_content": {
+    "message": "На странице не найден читаемый текст."
+  },
+  "error_no_transcript": {
+    "message": "Не удалось найти субтитры YouTube на этой вкладке."
+  },
+  "vault_export_title": {
+    "message": "Экспорт текущего диалога"
+  },
+  "vault_export_sub": {
+    "message": "100% локально из вашей вкладки ChatGPT"
+  },
+  "export_md": {
+    "message": "Markdown"
+  },
+  "export_png": {
+    "message": "Картинка"
+  },
+  "export_json": {
+    "message": "JSON"
+  },
+  "export_running": {
+    "message": "Экспорт диалога…"
+  },
+  "export_done": {
+    "message": "Экспорт запущен"
+  },
+  "error_no_chatgpt_tab": {
+    "message": "Сначала откройте диалог на chatgpt.com."
+  },
+  "vault_folders_title": {
+    "message": "Локальные папки и очистка"
+  },
+  "vault_folder_count": {
+    "message": "Папок: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "vault_open_drawer": {
+    "message": "Открыть панель в ChatGPT"
+  },
+  "vault_drawer_opened": {
+    "message": "Открыто на chatgpt.com"
+  },
+  "settings_title": {
+    "message": "Улучшения на chatgpt.com"
+  },
+  "setting_hud": {
+    "message": "Показывать HUD-панель на chatgpt.com"
+  },
+  "setting_vault": {
+    "message": "Показывать папки и массовое удаление"
+  },
+  "setting_queue": {
+    "message": "Включить очередь промптов"
+  },
+  "menu_explain": {
+    "message": "Объяснить выделенное через ChatGPT"
+  },
+  "menu_translate": {
+    "message": "Перевести выделенное через ChatGPT"
+  },
+  "menu_summarize_page": {
+    "message": "Пересказать эту страницу через ChatGPT"
+  },
+  "menu_summarize_yt": {
+    "message": "Пересказать это видео YouTube через ChatGPT"
   }
 }

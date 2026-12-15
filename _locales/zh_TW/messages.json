@@ -3,7 +3,7 @@
     "message": "Pay2GPT 一鍵連接"
   },
   "description": {
-    "message": "一鍵把你的 ChatGPT 帳號連接到 Pay2GPT 訂單。Session 只交給 pay2gpt.com 或複製到剪貼簿，不儲存。"
+    "message": "查看 ChatGPT 方案、IP 純淨度與 5h/7d 額度，支援網頁與 YouTube 摘要、本地匯出對話，以及 Pay2GPT 一鍵連接。"
   },
   "site": {
     "message": "https://pay2gpt.com/zh-TW"
@@ -87,5 +87,305 @@
   },
   "error_failed": {
     "message": "沒讀到 Session，再試一次。"
+  },
+  "refresh": {
+    "message": "重新整理狀態"
+  },
+  "tab_radar": {
+    "message": "狀態與額度"
+  },
+  "tab_web": {
+    "message": "全網快用"
+  },
+  "tab_vault": {
+    "message": "對話管理"
+  },
+  "account_signed_out": {
+    "message": "尚未登入 ChatGPT"
+  },
+  "account_signed_out_sub": {
+    "message": "登入 chatgpt.com 查看方案與額度"
+  },
+  "account_challenge": {
+    "message": "需要安全驗證"
+  },
+  "account_challenge_sub": {
+    "message": "請在 chatgpt.com 完成檢查"
+  },
+  "plan_free": {
+    "message": "Free"
+  },
+  "plan_go": {
+    "message": "Go"
+  },
+  "plan_plus": {
+    "message": "Plus"
+  },
+  "plan_pro": {
+    "message": "Pro"
+  },
+  "plan_team": {
+    "message": "Team"
+  },
+  "plan_enterprise": {
+    "message": "Enterprise"
+  },
+  "plan_ios": {
+    "message": "iOS"
+  },
+  "plan_unknown": {
+    "message": "未登入"
+  },
+  "expires_on": {
+    "message": "到期 $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "days_left": {
+    "message": "剩 $DAYS$ 天",
+    "placeholders": {
+      "days": {
+        "content": "$1"
+      }
+    }
+  },
+  "expired_today": {
+    "message": "今日到期"
+  },
+  "delinquent_badge": {
+    "message": "帳單異常"
+  },
+  "source_web": {
+    "message": "網頁端"
+  },
+  "source_ios": {
+    "message": "App Store (iOS)"
+  },
+  "source_android": {
+    "message": "Google Play"
+  },
+  "source_none": {
+    "message": "未訂閱"
+  },
+  "renew_on": {
+    "message": "自動續訂"
+  },
+  "renew_off": {
+    "message": "到期不續"
+  },
+  "radar_title": {
+    "message": "IP 純淨度與降智雷達"
+  },
+  "radar_pow_label": {
+    "message": "PoW 難度 / 節點品質"
+  },
+  "radar_model_label": {
+    "message": "真實模型核對"
+  },
+  "radar_status_clean": {
+    "message": "純淨正常"
+  },
+  "radar_status_warn": {
+    "message": "輕度風險"
+  },
+  "radar_status_degraded": {
+    "message": "已降智"
+  },
+  "radar_status_unknown": {
+    "message": "待偵測"
+  },
+  "radar_waiting_hint": {
+    "message": "在 chatgpt.com 發一則訊息"
+  },
+  "radar_model_waiting": {
+    "message": "等待回覆中"
+  },
+  "radar_model_match": {
+    "message": "MATCH"
+  },
+  "radar_model_routed": {
+    "message": "ROUTED"
+  },
+  "radar_pow_zeros": {
+    "message": "$COUNT$ 位零",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_title": {
+    "message": "5h / 7d 即時額度與 Codex Credits"
+  },
+  "quota_5h": {
+    "message": "5 小時視窗"
+  },
+  "quota_7d": {
+    "message": "7 天視窗"
+  },
+  "quota_used": {
+    "message": "已用"
+  },
+  "quota_reset_in": {
+    "message": "$TIME$後重置",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_limit_reached": {
+    "message": "已達上限"
+  },
+  "quota_credits_label": {
+    "message": "Codex Credits"
+  },
+  "quota_unlimited": {
+    "message": "無限額度"
+  },
+  "quota_reset_credits": {
+    "message": "免費重置 ×$COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "quota_empty_hint": {
+    "message": "登入並開啟 chatgpt.com 後自動載入 5h / 7d 額度與 Codex Credits。"
+  },
+  "cta_login_chatgpt": {
+    "message": "前往登入 chatgpt.com"
+  },
+  "cta_open_chatgpt_challenge": {
+    "message": "前往 chatgpt.com 完成驗證"
+  },
+  "cta_topup_codex": {
+    "message": "補充 Codex Credits"
+  },
+  "cta_renew_plan": {
+    "message": "續費 ChatGPT Plus / Pro"
+  },
+  "cta_open_plus": {
+    "message": "開通 ChatGPT Plus"
+  },
+  "cta_upgrade_plus": {
+    "message": "升級 ChatGPT Plus"
+  },
+  "cta_open_orders": {
+    "message": "查看我的訂單"
+  },
+  "ios_blocked_title": {
+    "message": "目前為行動商店訂閱管道"
+  },
+  "ios_blocked_desc": {
+    "message": "透過 App Store 或 Google Play 訂閱的方案在到期前無法於網頁端儲值，請等待本期結束。"
+  },
+  "drawer_session": {
+    "message": "Telegram 機器人 / 手動擷取 Session"
+  },
+  "web_intro": {
+    "message": "免額外訂閱費，直接使用你自己的 ChatGPT Plus/Pro；僅在點擊時讀取目前分頁（activeTab 隱私保護）。"
+  },
+  "clip_page_title": {
+    "message": "摘要目前網頁"
+  },
+  "clip_page_desc": {
+    "message": "整理重點並自動傳送到 ChatGPT"
+  },
+  "clip_yt_title": {
+    "message": "摘要目前 YouTube 字幕"
+  },
+  "clip_yt_desc": {
+    "message": "擷取影片字幕並產生結構化摘要"
+  },
+  "clip_sel_title": {
+    "message": "解釋 / 翻譯選取文字"
+  },
+  "clip_sel_desc": {
+    "message": "選取網頁文字即可使用，亦支援右鍵選單"
+  },
+  "clip_running": {
+    "message": "正在傳送到 ChatGPT…"
+  },
+  "clip_sent": {
+    "message": "已傳送到 ChatGPT"
+  },
+  "error_unsupported_page": {
+    "message": "此頁面無法讀取，請在一般網頁使用。"
+  },
+  "error_no_content": {
+    "message": "目前頁面找不到可讀取的文字。"
+  },
+  "error_no_transcript": {
+    "message": "此分頁找不到可用的 YouTube 字幕。"
+  },
+  "vault_export_title": {
+    "message": "匯出目前對話"
+  },
+  "vault_export_sub": {
+    "message": "100% 本地解析匯出，不經由第三方伺服器"
+  },
+  "export_md": {
+    "message": "Markdown"
+  },
+  "export_png": {
+    "message": "長圖"
+  },
+  "export_json": {
+    "message": "JSON"
+  },
+  "export_running": {
+    "message": "正在匯出對話…"
+  },
+  "export_done": {
+    "message": "已開始下載匯出檔案"
+  },
+  "error_no_chatgpt_tab": {
+    "message": "請先在 chatgpt.com 開啟一則對話。"
+  },
+  "vault_folders_title": {
+    "message": "本地資料夾與批次清理"
+  },
+  "vault_folder_count": {
+    "message": "$COUNT$ 個資料夾",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "vault_open_drawer": {
+    "message": "在 ChatGPT 開啟側欄"
+  },
+  "vault_drawer_opened": {
+    "message": "已在 chatgpt.com 開啟"
+  },
+  "settings_title": {
+    "message": "ChatGPT 頁面增強開關"
+  },
+  "setting_hud": {
+    "message": "在 chatgpt.com 顯示狀態條 (HUD)"
+  },
+  "setting_vault": {
+    "message": "顯示本地資料夾與批次工具"
+  },
+  "setting_queue": {
+    "message": "開啟對話排隊傳送 (Prompt Queue)"
+  },
+  "menu_explain": {
+    "message": "用 ChatGPT 解釋選取內容"
+  },
+  "menu_translate": {
+    "message": "用 ChatGPT 翻譯選取內容"
+  },
+  "menu_summarize_page": {
+    "message": "用 ChatGPT 摘要此網頁"
+  },
+  "menu_summarize_yt": {
+    "message": "用 ChatGPT 摘要此 YouTube 影片"
   }
 }
