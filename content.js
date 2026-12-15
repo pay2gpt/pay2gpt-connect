@@ -14,9 +14,26 @@
 
     // A copy left behind by an earlier version of the extension has no runtime any more: the current copy answers.
     if (!chrome.runtime?.id) return;
-    chrome.runtime.sendMessage({ type: "session:get" }, (answer) => {
+    chrome.runtime.sendMessage({ type: "session:get", autoResume: true, requestId: message.id }, (answer) => {
       const reply = chrome.runtime.lastError ? { ok: false, error: "failed" } : answer;
       window.postMessage({ source: "pay2gpt-connect", type: "session:result", id: message.id, ...reply }, location.origin);
     });
+  });
+
+  // Forward auto-resumed Session once the buyer finishes signing in or passing Cloudflare on chatgpt.com.
+  chrome.runtime.onMessage.addListener((msg) => {
+    if (!chrome.runtime?.id) return;
+    if (msg?.type !== "session:resumed") return;
+    window.postMessage(
+      {
+        source: "pay2gpt-connect",
+        type: "session:resumed",
+        id: msg.id,
+        ok: msg.ok,
+        session: msg.session,
+        email: msg.email
+      },
+      location.origin
+    );
   });
 })();
