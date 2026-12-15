@@ -3,13 +3,17 @@
   "name": "__MSG_name__",
   "short_name": "Pay2GPT",
   "description": "__MSG_description__",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "default_locale": "en",
   "homepage_url": "https://pay2gpt.com/",
   "minimum_chrome_version": "116",
   "permissions": [
     "scripting",
-    "clipboardWrite"
+    "clipboardWrite",
+    "storage",
+    "alarms",
+    "activeTab",
+    "contextMenus"
   ],
   "host_permissions": [
     "https://chatgpt.com/*",
@@ -30,6 +34,25 @@
         "content.js"
       ],
       "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "chatgpt-probe.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "chatgpt-ui.js"
+      ],
+      "run_at": "document_idle"
     }
   ],
   "action": {
