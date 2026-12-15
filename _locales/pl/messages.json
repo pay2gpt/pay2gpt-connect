@@ -74,7 +74,7 @@
     "message": "Pomoc"
   },
   "note": {
-    "message": "Session nie jest zapisywana i trafia tylko na pay2gpt.com lub do schowka."
+    "message": "Codzienne narzędzia działają w 100% lokalnie. Tokeny nie są zapisywane; Session jest używana tylko przy łączeniu zamówienia."
   },
   "error_signed_out": {
     "message": "Zaloguj się na chatgpt.com w tej przeglądarce i spróbuj ponownie."
@@ -387,5 +387,8 @@
   },
   "menu_summarize_yt": {
     "message": "Streść ten film YouTube w ChatGPT"
+  },
+  "session_note": {
+    "message": "Session nie jest zapisywana i trafia tylko na pay2gpt.com lub do schowka."
   }
 }

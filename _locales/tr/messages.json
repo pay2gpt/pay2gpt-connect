@@ -74,7 +74,7 @@
     "message": "Destek"
   },
   "note": {
-    "message": "Session kaydedilmez; yalnızca pay2gpt.com'a veya panonuza gider."
+    "message": "Günlük araçlar %100 yerel çalışır. Token kaydedilmez; Session yalnızca bir siparişi bağladığınızda kullanılır."
   },
   "error_signed_out": {
     "message": "Bu tarayıcıda chatgpt.com'a giriş yapıp tekrar deneyin."
@@ -387,5 +387,8 @@
   },
   "menu_summarize_yt": {
     "message": "Bu YouTube videosunu ChatGPT ile özetle"
+  },
+  "session_note": {
+    "message": "Session kaydedilmez; yalnızca pay2gpt.com'a veya panonuza gider."
   }
 }

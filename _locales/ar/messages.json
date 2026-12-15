@@ -74,7 +74,7 @@
     "message": "الدعم"
   },
   "note": {
-    "message": "لا تُحفظ الجلسة وتذهب إلى pay2gpt.com أو حافظتك فقط."
+    "message": "تعمل الأدوات اليومية محلياً بالكامل ولا تُحفظ الرموز أبداً؛ لا يُستخدم Session إلا عند ربط طلبك."
   },
   "error_signed_out": {
     "message": "سجّل الدخول إلى chatgpt.com في هذا المتصفح ثم حاول مجددًا."
@@ -387,5 +387,8 @@
   },
   "menu_summarize_yt": {
     "message": "تلخيص فيديو YouTube هذا عبر ChatGPT"
+  },
+  "session_note": {
+    "message": "لا تُحفظ الجلسة وتذهب إلى pay2gpt.com أو حافظتك فقط."
   }
 }

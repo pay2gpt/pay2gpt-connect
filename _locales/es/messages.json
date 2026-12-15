@@ -74,7 +74,7 @@
     "message": "Soporte"
   },
   "note": {
-    "message": "La Session no se guarda y solo va a pay2gpt.com o a tu portapapeles."
+    "message": "Las herramientas diarias funcionan 100 % en local. No se guardan tokens; la Session solo se usa al conectar un pedido."
   },
   "error_signed_out": {
     "message": "Inicia sesión en chatgpt.com en este navegador y vuelve a intentarlo."
@@ -387,5 +387,8 @@
   },
   "menu_summarize_yt": {
     "message": "Resumir este vídeo de YouTube con ChatGPT"
+  },
+  "session_note": {
+    "message": "La Session no se guarda y solo va a pay2gpt.com o a tu portapapeles."
   }
 }

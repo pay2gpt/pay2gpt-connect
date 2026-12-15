@@ -74,7 +74,7 @@
     "message": "Support"
   },
   "note": {
-    "message": "La Session n’est pas enregistrée et ne va qu’à pay2gpt.com ou à votre presse-papiers."
+    "message": "Les outils du quotidien tournent 100 % en local. Aucun jeton stocké ; la Session n'est utilisée que lors de la connexion d'une commande."
   },
   "error_signed_out": {
     "message": "Connectez-vous à chatgpt.com dans ce navigateur, puis réessayez."
@@ -387,5 +387,8 @@
   },
   "menu_summarize_yt": {
     "message": "Résumer cette vidéo YouTube avec ChatGPT"
+  },
+  "session_note": {
+    "message": "La Session n’est pas enregistrée et ne va qu’à pay2gpt.com ou à votre presse-papiers."
   }
 }

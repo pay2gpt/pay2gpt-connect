@@ -74,7 +74,7 @@
     "message": "サポート"
   },
   "note": {
-    "message": "Session は保存されず、pay2gpt.com かクリップボードにだけ渡ります。"
+    "message": "日常ツールはすべてローカルで動作し、トークンは保存しません。Session は注文を接続する時だけ使用します。"
   },
   "error_signed_out": {
     "message": "このブラウザで chatgpt.com にログインしてから、もう一度お試しください。"
@@ -387,5 +387,8 @@
   },
   "menu_summarize_yt": {
     "message": "この YouTube 動画を ChatGPT で要約"
+  },
+  "session_note": {
+    "message": "Session は保存されず、pay2gpt.com かクリップボードにだけ渡ります。"
   }
 }

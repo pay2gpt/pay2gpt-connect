@@ -74,7 +74,7 @@
     "message": "Assistenza"
   },
   "note": {
-    "message": "La Session non viene salvata e va solo a pay2gpt.com o negli appunti."
+    "message": "Gli strumenti quotidiani girano al 100% in locale. Nessun token salvato; la Session è usata solo quando colleghi un ordine."
   },
   "error_signed_out": {
     "message": "Accedi a chatgpt.com in questo browser, poi riprova."
@@ -387,5 +387,8 @@
   },
   "menu_summarize_yt": {
     "message": "Riassumi questo video YouTube con ChatGPT"
+  },
+  "session_note": {
+    "message": "La Session non viene salvata e va solo a pay2gpt.com o negli appunti."
   }
 }

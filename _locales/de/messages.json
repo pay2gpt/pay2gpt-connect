@@ -74,7 +74,7 @@
     "message": "Support"
   },
   "note": {
-    "message": "Die Session wird nicht gespeichert und geht nur an pay2gpt.com oder deine Zwischenablage."
+    "message": "Alltagstools laufen 100 % lokal. Tokens werden nie gespeichert; die Session wird nur beim Verbinden einer Bestellung genutzt."
   },
   "error_signed_out": {
     "message": "Melde dich in diesem Browser bei chatgpt.com an und versuche es erneut."
@@ -387,5 +387,8 @@
   },
   "menu_summarize_yt": {
     "message": "Dieses YouTube-Video mit ChatGPT zusammenfassen"
+  },
+  "session_note": {
+    "message": "Die Session wird nicht gespeichert und geht nur an pay2gpt.com oder deine Zwischenablage."
   }
 }

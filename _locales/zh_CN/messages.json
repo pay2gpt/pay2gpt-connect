@@ -74,7 +74,7 @@
     "message": "客服"
   },
   "note": {
-    "message": "Session 不保存，只交给 pay2gpt.com 或你的剪贴板。"
+    "message": "日常功能 100% 本地运行，不存令牌；仅在你主动连接订单时使用 Session。"
   },
   "error_signed_out": {
     "message": "先在这个浏览器登录 chatgpt.com，再试一次。"
@@ -387,5 +387,8 @@
   },
   "menu_summarize_yt": {
     "message": "用 ChatGPT 总结此 YouTube 视频"
+  },
+  "session_note": {
+    "message": "Session 不保存，只交给 pay2gpt.com 或你的剪贴板。"
   }
 }

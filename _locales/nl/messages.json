@@ -74,7 +74,7 @@
     "message": "Support"
   },
   "note": {
-    "message": "De Session wordt niet opgeslagen en gaat alleen naar pay2gpt.com of je klembord."
+    "message": "Dagelijkse tools draaien 100% lokaal. Tokens worden nooit opgeslagen; de Session wordt alleen gebruikt bij het koppelen van een bestelling."
   },
   "error_signed_out": {
     "message": "Log in deze browser in op chatgpt.com en probeer het opnieuw."
@@ -387,5 +387,8 @@
   },
   "menu_summarize_yt": {
     "message": "Deze YouTube-video samenvatten met ChatGPT"
+  },
+  "session_note": {
+    "message": "De Session wordt niet opgeslagen en gaat alleen naar pay2gpt.com of je klembord."
   }
 }

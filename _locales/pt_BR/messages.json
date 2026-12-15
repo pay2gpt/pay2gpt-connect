@@ -74,7 +74,7 @@
     "message": "Suporte"
   },
   "note": {
-    "message": "A Session não é salva e vai só para pay2gpt.com ou sua área de transferência."
+    "message": "As ferramentas diárias rodam 100% localmente. Tokens nunca são salvos; a Session só é usada quando você conecta um pedido."
   },
   "error_signed_out": {
     "message": "Entre no chatgpt.com neste navegador e tente de novo."
@@ -387,5 +387,8 @@
   },
   "menu_summarize_yt": {
     "message": "Resumir este vídeo do YouTube com ChatGPT"
+  },
+  "session_note": {
+    "message": "A Session não é salva e vai só para pay2gpt.com ou sua área de transferência."
   }
 }

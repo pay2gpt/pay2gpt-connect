@@ -74,7 +74,7 @@
     "message": "客服"
   },
   "note": {
-    "message": "Session 不儲存，只交給 pay2gpt.com 或你的剪貼簿。"
+    "message": "日常功能 100% 本地運行，不存權杖；僅在你主動連接訂單時使用 Session。"
   },
   "error_signed_out": {
     "message": "先在這個瀏覽器登入 chatgpt.com，再試一次。"
@@ -387,5 +387,8 @@
   },
   "menu_summarize_yt": {
     "message": "用 ChatGPT 摘要此 YouTube 影片"
+  },
+  "session_note": {
+    "message": "Session 不儲存，只交給 pay2gpt.com 或你的剪貼簿。"
   }
 }

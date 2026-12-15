@@ -686,6 +686,7 @@ svg { flex: none; }
   color: var(--faint);
 }
 .note svg { width: 13px; height: 13px; margin-top: 1px; color: var(--ok); }
+.drawer-note { margin: 0; font-size: 11px; line-height: 1.45; color: var(--faint); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

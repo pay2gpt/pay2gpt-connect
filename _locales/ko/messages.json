@@ -74,7 +74,7 @@
     "message": "고객지원"
   },
   "note": {
-    "message": "Session은 저장되지 않으며 pay2gpt.com이나 클립보드로만 전달됩니다."
+    "message": "일상 도구는 100% 로컬에서 실행되며 토큰은 저장하지 않습니다. Session은 주문을 연결할 때만 사용됩니다."
   },
   "error_signed_out": {
     "message": "이 브라우저에서 chatgpt.com에 로그인한 뒤 다시 시도하세요."
@@ -387,5 +387,8 @@
   },
   "menu_summarize_yt": {
     "message": "ChatGPT로 이 YouTube 영상 요약"
+  },
+  "session_note": {
+    "message": "Session은 저장되지 않으며 pay2gpt.com이나 클립보드로만 전달됩니다."
   }
 }
