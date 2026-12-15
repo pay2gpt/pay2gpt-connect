@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Pay2GPT Connect"
+    "message": "Pay2GPT Connect: Limits & Tools für ChatGPT"
   },
   "description": {
-    "message": "ChatGPT-Tarif, IP-Reinheit & 5h/7d-Limits prüfen, Webseiten & YouTube zusammenfassen, Chats lokal exportieren und Pay2GPT-Bestellungen per Klick verbinden."
+    "message": "ChatGPT-Limits & IP-Qualität prüfen, Web & YouTube zusammenfassen, Ordner verwalten, Markdown exportieren & Pay2GPT verbinden."
   },
   "site": {
     "message": "https://pay2gpt.com/de"

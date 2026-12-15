@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Pay2GPT Connect"
+    "message": "Pay2GPT Connect: ChatGPT 사용량·요약·내보내기 도구"
   },
   "description": {
-    "message": "ChatGPT 플랜, IP 청정도 및 5시간/7일 사용량을 확인하고 웹·YouTube 요약, 로컬 대화 내보내기, Pay2GPT 원클릭 연결을 지원합니다."
+    "message": "ChatGPT 사용량·IP 품질·모델 저하 확인, 웹·YouTube 요약, 폴더 정리, Markdown 내보내기, Pay2GPT 원클릭 연결을 지원합니다."
   },
   "site": {
     "message": "https://pay2gpt.com/ko"

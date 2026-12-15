@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Pay2GPT Connect"
+    "message": "Pay2GPT Connect: ChatGPT Kota ve Araçları"
   },
   "description": {
-    "message": "ChatGPT planını, IP temizliğini ve 5s/7g kotalarını gör, web sayfalarını ve YouTube'u özetle, sohbetleri yerelde dışa aktar ve Pay2GPT siparişlerini tek tıkla bağla."
+    "message": "ChatGPT kota ve IP durumunu gör, web ve YouTube özetle, klasörle, Markdown dışa aktar ve Pay2GPT siparişini tek tıkla bağla."
   },
   "site": {
     "message": "https://pay2gpt.com/tr"

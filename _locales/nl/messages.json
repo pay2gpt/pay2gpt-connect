@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Pay2GPT Connect"
+    "message": "Pay2GPT Connect: Tools voor ChatGPT"
   },
   "description": {
-    "message": "Bekijk je ChatGPT-abonnement, IP-kwaliteit en 5u/7d-limieten, vat pagina's & YouTube samen, exporteer chats lokaal en koppel Pay2GPT-bestellingen met één klik."
+    "message": "Check ChatGPT-limieten & IP-kwaliteit, vat web & YouTube samen, beheer mappen, exporteer Markdown en koppel Pay2GPT."
   },
   "site": {
     "message": "https://pay2gpt.com/nl"

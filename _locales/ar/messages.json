@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Pay2GPT Connect"
+    "message": "Pay2GPT Connect: أدوات وحصص ChatGPT"
   },
   "description": {
-    "message": "تحقّق من خطة ChatGPT ونقاء الـ IP وحصص 5 ساعات/7 أيام، ولخّص الصفحات وفيديوهات YouTube، وصدّر المحادثات محليًا واربط طلبات Pay2GPT بنقرة واحدة."
+    "message": "راقب حصص ChatGPT ونقاء IP، لخّص الويب وYouTube، نظّم المجلدات، صدّر Markdown واربط طلبات Pay2GPT بنقرة واحدة."
   },
   "site": {
     "message": "https://pay2gpt.com/ar"

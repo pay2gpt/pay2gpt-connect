@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Pay2GPT 一键连接"
+    "message": "Pay2GPT 一键连接：ChatGPT 降智检测与额度工具"
   },
   "description": {
-    "message": "查看 ChatGPT 会员状态、IP 纯净度与 5h/7d 额度，支持网页与 YouTube 总结、对话本地导出，以及 Pay2GPT 一键连接。"
+    "message": "实时检测 ChatGPT IP 降智、5h/7d 额度与 Codex 余额，支持网页与 YouTube 总结、文件夹管理、导出 Markdown 及 Pay2GPT 一键连接。"
   },
   "site": {
     "message": "https://pay2gpt.com"

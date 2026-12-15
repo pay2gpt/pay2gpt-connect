@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Pay2GPT Connect"
+    "message": "Pay2GPT Connect: Narzędzia dla ChatGPT"
   },
   "description": {
-    "message": "Sprawdzaj plan ChatGPT, czystość IP i limity 5h/7d, streszczaj strony i YouTube, eksportuj czaty lokalnie i łącz zamówienia Pay2GPT jednym kliknięciem."
+    "message": "Sprawdzaj limity i IP ChatGPT, streszczaj strony i YouTube, twórz foldery, eksportuj Markdown i łącz zamówienia Pay2GPT."
   },
   "site": {
     "message": "https://pay2gpt.com/pl"

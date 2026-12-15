@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Pay2GPT Connect"
+    "message": "Pay2GPT Connect: инструменты для ChatGPT"
   },
   "description": {
-    "message": "Статус подписки ChatGPT, чистота IP и лимиты 5ч/7д, пересказ страниц и YouTube, локальный экспорт чатов и подключение заказов Pay2GPT в один клик."
+    "message": "Лимиты ChatGPT и чистота IP, пересказ сайтов и YouTube, папки, экспорт в Markdown и подключение Pay2GPT в 1 клик."
   },
   "site": {
     "message": "https://ru.pay2gpt.com"

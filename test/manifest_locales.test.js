@@ -19,7 +19,8 @@ const WARNING_PERMISSIONS = new Set([
 test("manifest v2 uses zero new warning permissions and declares all v2 files", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.json"), "utf8"));
   assert.equal(manifest.manifest_version, 3);
-  assert.equal(manifest.version, "2.0.0");
+  assert.match(manifest.version, /^2\.0\.\d+$/);
+  assert.ok(manifest.short_name.length <= 12, `short_name exceeds 12 chars: ${manifest.short_name.length}`);
 
   for (const perm of manifest.permissions) {
     assert.equal(WARNING_PERMISSIONS.has(perm), false, `Disallowed warning permission found: ${perm}`);
@@ -54,6 +55,15 @@ test("all 15 locale files parse cleanly and include required manifest keys", () 
       assert.ok(data[key] && typeof data[key].message === "string" && data[key].message.length > 0,
         `Missing or empty key "${key}" in locale "${loc}"`);
     }
+
+    const nameMsg = data.name.message;
+    const descMsg = data.description.message;
+    assert.ok([...nameMsg].length <= 45 && nameMsg.length <= 45,
+      `Locale "${loc}" name exceeds 45-char CWS target (${nameMsg.length}): ${nameMsg}`);
+    assert.ok([...descMsg].length <= 132 && descMsg.length <= 132,
+      `Locale "${loc}" description exceeds 132-char CWS hard limit (${descMsg.length}): ${descMsg}`);
+    assert.equal(/[\r\n<>]/.test(nameMsg) || /[\r\n<>]/.test(descMsg), false,
+      `Locale "${loc}" name/description must be single-line plain text`);
   }
 });
 

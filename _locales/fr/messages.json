@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Pay2GPT Connect"
+    "message": "Pay2GPT Connect : Outils pour ChatGPT"
   },
   "description": {
-    "message": "Vérifiez votre forfait ChatGPT, la pureté IP et les quotas 5h/7j, résumez pages et YouTube, exportez vos chats localement et connectez Pay2GPT en un clic."
+    "message": "Suivez quotas et qualité IP ChatGPT, résumez web et YouTube, gérez vos dossiers, exportez en Markdown et liez Pay2GPT."
   },
   "site": {
     "message": "https://pay2gpt.com/fr"

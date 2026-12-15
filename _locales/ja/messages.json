@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Pay2GPT Connect"
+    "message": "Pay2GPT Connect: ChatGPT 利用枠・要約・書き出しツール"
   },
   "description": {
-    "message": "ChatGPTのプラン、IP品質と5時間/7日間クォータを確認。ページやYouTubeの要約、チャットのローカル書き出し、Pay2GPT注文のワンクリック連携に対応。"
+    "message": "ChatGPTの利用枠・IP品質・モデル低下を確認。WebやYouTube要約、フォルダ整理、Markdown書き出し、Pay2GPT連携に対応。"
   },
   "site": {
     "message": "https://pay2gpt.com/ja"

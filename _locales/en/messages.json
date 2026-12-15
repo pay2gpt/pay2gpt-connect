@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Pay2GPT Connect"
+    "message": "Pay2GPT Connect: Quota & Tools for ChatGPT"
   },
   "description": {
-    "message": "Check ChatGPT plan, IP purity & 5h/7d quota, summarize pages & YouTube, export chats locally, and connect Pay2GPT orders in one click."
+    "message": "Track ChatGPT limits & IP degradation, summarize web & YouTube, manage folders, export Markdown, and connect Pay2GPT orders."
   },
   "site": {
     "message": "https://pay2gpt.com/en"
