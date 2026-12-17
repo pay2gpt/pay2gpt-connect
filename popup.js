@@ -243,7 +243,16 @@ function statusTone(level) {
 }
 
 function renderRadar() {
-  const degrade = state.degrade;
+  const rawDegrade = state.degrade;
+  const degrade = rawDegrade && typeof rawDegrade === "object"
+    ? evaluateDegrade({
+        powDifficulty: rawDegrade.powDifficulty ?? null,
+        reqModel: rawDegrade.reqModel ?? null,
+        runModel: rawDegrade.runModel ?? null,
+        persona: rawDegrade.persona ?? null,
+        updatedAt: rawDegrade.updatedAt ?? Date.now()
+      })
+    : null;
   const overall = degrade?.status || "unknown";
   const overallTone = statusTone(overall);
 
@@ -257,10 +266,8 @@ function renderRadar() {
     const powLevel = powEval.status;
     $("powDot").className = `dot is-${statusTone(powLevel)}`;
     $("powText").textContent = t(`radar_status_${powLevel}`, undefined, powLevel);
-    const zerosText = typeof degrade.powZeros === "number"
-      ? t("radar_pow_zeros", [String(degrade.powZeros)], `${degrade.powZeros} zeros`)
-      : "";
-    $("powSub").textContent = zerosText ? `${degrade.powDifficulty} · ${zerosText}` : degrade.powDifficulty;
+    const powValText = typeof powEval.powValue === "number" ? formatCreditsNumber(powEval.powValue) : "";
+    $("powSub").textContent = powValText ? `${powEval.powDifficulty} · ${powValText}` : powEval.powDifficulty;
   } else {
     $("powDot").className = "dot is-muted";
     $("powText").textContent = t("radar_status_unknown", undefined, "Waiting");

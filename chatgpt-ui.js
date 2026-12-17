@@ -179,28 +179,49 @@
   // 2. Pure Domain & Exporter Helpers (Self-Contained, Zero Imports)
   // ============================================================================
 
-  function evaluateDegrade({ powDifficulty = null, reqModel = null, runModel = null, updatedAt = Date.now() }) {
-    const diff = typeof powDifficulty === "string" ? powDifficulty.trim().toLowerCase() : null;
+  const LIGHTWEIGHT_MODEL_RE = /(?:^|[-_])(mini|nano|free)(?:$|[-_])/;
+
+  function evaluateDegrade({
+    powDifficulty = null,
+    reqModel = null,
+    runModel = null,
+    persona = null,
+    updatedAt = Date.now()
+  }) {
+    const rawDiff = typeof powDifficulty === "string" ? powDifficulty.trim().toLowerCase() : null;
+    const diff = rawDiff ? rawDiff.replace(/^0x/, "") : null;
     let powZeros = null;
+    let powHexLen = null;
+    let powValue = null;
     let powLevel = "unknown";
 
     if (diff && /^[0-9a-f]+$/.test(diff)) {
       const m = diff.match(/^0*/);
       powZeros = m ? m[0].length : 0;
-      const prefixVal = parseInt(diff.slice(0, 6).padEnd(6, "0"), 16);
-      if (powZeros >= 4 || prefixVal <= 0x0003ff) powLevel = "clean";
-      else if (powZeros >= 3 || prefixVal <= 0x001fff) powLevel = "warn";
-      else powLevel = "degraded";
+      const significant = diff.replace(/^0+/, "");
+      powHexLen = significant.length;
+      const parsedVal = Number.parseInt(diff, 16);
+      powValue = Number.isSafeInteger(parsedVal) ? parsedVal : null;
+
+      if (powHexLen <= 2) powLevel = "degraded";
+      else if (powHexLen === 3) powLevel = "warn";
+      else powLevel = "clean";
     }
 
     const req = typeof reqModel === "string" && reqModel.trim() ? reqModel.trim().toLowerCase() : null;
     const run = typeof runModel === "string" && runModel.trim() ? runModel.trim().toLowerCase() : null;
+    const cleanPersona = typeof persona === "string" && persona.trim() ? persona.trim() : null;
 
     let modelMatch = "unknown";
     if (req && run) {
-      const sameBase = req === run || run.startsWith(`${req}-`) || req.startsWith(`${run}-`);
-      const silentMini = !req.includes("mini") && !req.includes("nano") && (run.includes("mini") || run.includes("nano"));
-      modelMatch = sameBase && !silentMini ? "match" : "routed";
+      const isAuto = req === "auto" || req.startsWith("auto-") || req === "gpt-auto";
+      if (isAuto) {
+        modelMatch = LIGHTWEIGHT_MODEL_RE.test(run) ? "routed" : "match";
+      } else {
+        const sameBase = req === run || run.startsWith(`${req}-`) || run.startsWith(`${req}.`) || req.startsWith(`${run}-`);
+        const silentDowngrade = !LIGHTWEIGHT_MODEL_RE.test(req) && LIGHTWEIGHT_MODEL_RE.test(run);
+        modelMatch = sameBase && !silentDowngrade ? "match" : "routed";
+      }
     }
 
     let status = "unknown";
@@ -212,8 +233,11 @@
       status,
       powDifficulty: diff,
       powZeros,
+      powHexLen,
+      powValue,
       reqModel: req,
       runModel: run,
+      persona: cleanPersona,
       modelMatch,
       updatedAt
     };
@@ -604,7 +628,13 @@
       const incomingAt = Number(payload.degrade.updatedAt) || 0;
       const localAt = Number(state.degrade && state.degrade.updatedAt) || 0;
       if (!state.degrade || state.degrade.status === "unknown" || incomingAt >= localAt) {
-        state.degrade = payload.degrade;
+        state.degrade = evaluateDegrade({
+          powDifficulty: payload.degrade.powDifficulty ?? null,
+          reqModel: payload.degrade.reqModel ?? null,
+          runModel: payload.degrade.runModel ?? null,
+          persona: payload.degrade.persona ?? null,
+          updatedAt: incomingAt || Date.now()
+        });
       }
     }
     if (payload.settings && typeof payload.settings === "object") {
@@ -1537,7 +1567,7 @@
     }
 
     const powLine = deg.powDifficulty
-      ? `${deg.powDifficulty}${deg.powZeros !== null && deg.powZeros !== undefined ? ` (${deg.powZeros}×0)` : ""}`
+      ? `${deg.powDifficulty}${typeof deg.powValue === "number" ? ` (${deg.powValue.toLocaleString()})` : ""}`
       : "—";
     const reqLine = deg.reqModel || "—";
     const runLine = deg.runModel || "—";
@@ -2755,11 +2785,14 @@
       typeof data.reqModel === "string" && data.reqModel.trim() ? data.reqModel.trim() : state.degrade.reqModel;
     const runModel =
       typeof data.runModel === "string" && data.runModel.trim() ? data.runModel.trim() : state.degrade.runModel;
+    const persona =
+      typeof data.persona === "string" && data.persona.trim() ? data.persona.trim() : state.degrade.persona;
 
     state.degrade = evaluateDegrade({
       powDifficulty,
       reqModel,
       runModel,
+      persona,
       updatedAt: Date.now()
     });
     renderHud();
@@ -2773,6 +2806,9 @@
     }
     if (typeof data.runModel === "string" && data.runModel.trim()) {
       forward.runModel = data.runModel.trim();
+    }
+    if (typeof data.persona === "string" && data.persona.trim()) {
+      forward.persona = data.persona.trim();
     }
 
     safeSendMessage(forward).then((res) => {

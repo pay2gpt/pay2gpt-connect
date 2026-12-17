@@ -16,8 +16,9 @@
   const origFetch = window.fetch;
   if (typeof origFetch !== "function") return;
 
-  const SENTINEL_RE = /\/backend-api\/sentinel\/chat-requirements(?:\/prepare)?(?:[/?#]|$)/i;
+  const SENTINEL_RE = /\/backend-(?:api|anon)\/sentinel\/chat-requirements(?:\/prepare)?(?:[/?#]|$)/i;
   const CONVERSATION_RE = /\/backend-api\/(?:f\/)?conversation(?:\?.*)?$/i;
+  const RESOLVED_MODEL_SLUG_RE = /"resolved_model_slug"\s*:\s*"([^"\\]{1,80})"/;
   const MODEL_SLUG_RE = /"model_slug"\s*:\s*"([^"\\]{1,80})"/;
   const DEFAULT_MODEL_SLUG_RE = /"default_model_slug"\s*:\s*"([^"\\]{1,80})"/;
   const MAX_STREAM_BYTES = 65536;
@@ -91,8 +92,12 @@
         .json()
         .then((data) => {
           const diff = data && data.proofofwork && data.proofofwork.difficulty;
-          if (typeof diff === "string" && diff.trim()) {
-            postProbe({ powDifficulty: diff.trim() });
+          const persona = typeof data?.persona === "string" && data.persona.trim() ? data.persona.trim() : null;
+          const payload = {};
+          if (typeof diff === "string" && diff.trim()) payload.powDifficulty = diff.trim();
+          if (persona) payload.persona = persona;
+          if (payload.powDifficulty || payload.persona) {
+            postProbe(payload);
           }
         })
         .catch(() => {});
@@ -106,7 +111,9 @@
     let timer = null;
     try {
       const reqModel = await reqModelPromise.catch(() => null);
-      let runModel = null;
+      let resolvedModel = null;
+      let concreteModelSlug = null;
+      let anyModelSlug = null;
       let fallbackModel = null;
 
       if (res && res.ok && typeof res.clone === "function") {
@@ -115,6 +122,7 @@
           reader = cloned.body.getReader();
           const decoder = new TextDecoder("utf-8");
           let bytesRead = 0;
+          let bytesAfterConcreteSlug = 0;
           let textBuf = "";
           let timedOut = false;
 
@@ -130,19 +138,38 @@
           while (!timedOut && bytesRead < MAX_STREAM_BYTES) {
             const chunk = await reader.read();
             if (!chunk || chunk.done) break;
+            let chunkBytes = 0;
             if (chunk.value) {
-              bytesRead += chunk.value.byteLength || chunk.value.length || 0;
+              chunkBytes = chunk.value.byteLength || chunk.value.length || 0;
+              bytesRead += chunkBytes;
               textBuf += decoder.decode(chunk.value, { stream: true });
+            }
+
+            const resolved = RESOLVED_MODEL_SLUG_RE.exec(textBuf);
+            if (resolved && resolved[1]) {
+              resolvedModel = resolved[1].trim();
+              break;
             }
 
             const direct = MODEL_SLUG_RE.exec(textBuf);
             if (direct && direct[1]) {
-              runModel = direct[1].trim();
-              break;
+              const slug = direct[1].trim();
+              if (!anyModelSlug) anyModelSlug = slug;
+              if (!concreteModelSlug && slug.toLowerCase() !== "auto") {
+                concreteModelSlug = slug;
+              }
             }
+
             if (!fallbackModel) {
               const fb = DEFAULT_MODEL_SLUG_RE.exec(textBuf);
               if (fb && fb[1]) fallbackModel = fb[1].trim();
+            }
+
+            // If we already observed a non-auto model_slug, allow a small window for resolved_model_slug
+            // in case it sits just across a chunk boundary, then stop reading.
+            if (concreteModelSlug) {
+              bytesAfterConcreteSlug += chunkBytes;
+              if (bytesAfterConcreteSlug >= 2048) break;
             }
 
             // Keep tail large enough to avoid splitting JSON keys across chunks, without holding large payloads.
@@ -153,7 +180,7 @@
         }
       }
 
-      const finalRunModel = runModel || fallbackModel || null;
+      const finalRunModel = resolvedModel || concreteModelSlug || anyModelSlug || fallbackModel || null;
       if (reqModel || finalRunModel) {
         const payload = {};
         if (reqModel) payload.reqModel = reqModel;

@@ -400,10 +400,20 @@ async function readStorageBundle() {
     STORAGE_KEYS.SETTINGS,
     STORAGE_KEYS.VAULT
   ]);
+  const rawDegrade = stored[STORAGE_KEYS.DEGRADE];
+  const degrade = rawDegrade && typeof rawDegrade === "object"
+    ? evaluateDegrade({
+        powDifficulty: rawDegrade.powDifficulty ?? null,
+        reqModel: rawDegrade.reqModel ?? null,
+        runModel: rawDegrade.runModel ?? null,
+        persona: rawDegrade.persona ?? null,
+        updatedAt: rawDegrade.updatedAt ?? Date.now()
+      })
+    : null;
   return {
     account: stored[STORAGE_KEYS.ACCOUNT] || null,
     usage: stored[STORAGE_KEYS.USAGE] || null,
-    degrade: stored[STORAGE_KEYS.DEGRADE] || null,
+    degrade,
     settings: { ...DEFAULT_SETTINGS, ...(stored[STORAGE_KEYS.SETTINGS] || {}) },
     vault: normalizeVault(stored[STORAGE_KEYS.VAULT])
   };
@@ -616,11 +626,15 @@ async function updateProbe(message) {
   const runModel = payload.runModel !== undefined && payload.runModel !== null
     ? payload.runModel
     : existing.runModel ?? null;
+  const persona = payload.persona !== undefined && payload.persona !== null
+    ? payload.persona
+    : existing.persona ?? null;
 
   const degrade = evaluateDegrade({
     powDifficulty,
     reqModel,
     runModel,
+    persona,
     updatedAt: Date.now()
   });
 

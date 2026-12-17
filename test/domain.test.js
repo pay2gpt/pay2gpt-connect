@@ -91,17 +91,45 @@ test("parseUsageSnapshot parses 5h, weekly, credits, and reset credits", () => {
   assert.equal(usage.resetCredits.nextExpiresAt, "2026-12-28T17:00:00.000Z");
 });
 
-test("evaluateDegrade flags easy PoW and silent model routing to mini", () => {
-  const clean = evaluateDegrade({ powDifficulty: "000032", reqModel: "gpt-5", runModel: "gpt-5-2026-10" });
-  assert.equal(clean.status, "clean");
-  assert.equal(clean.modelMatch, "match");
+test("evaluateDegrade scores higher PoW targets as clean and flags harsh PoW or silent downgrades", () => {
+  const cleanNormal = evaluateDegrade({ powDifficulty: "07a120", reqModel: "auto", runModel: "gpt-6" });
+  assert.equal(cleanNormal.status, "clean");
+  assert.equal(cleanNormal.powHexLen, 5);
+  assert.equal(cleanNormal.powValue, 500000);
+  assert.equal(cleanNormal.modelMatch, "match");
 
-  const routed = evaluateDegrade({ powDifficulty: "000032", reqModel: "gpt-5", runModel: "gpt-5-mini" });
+  const cleanEasy = evaluateDegrade({ powDifficulty: "0fffff", reqModel: "gpt-5", runModel: "gpt-5-2026-10" });
+  assert.equal(cleanEasy.status, "clean");
+  assert.equal(cleanEasy.powHexLen, 5);
+  assert.equal(cleanEasy.modelMatch, "match");
+
+  const cleanFourHex = evaluateDegrade({ powDifficulty: "0x00ffff", reqModel: "gpt-5", runModel: "gpt-5.2" });
+  assert.equal(cleanFourHex.status, "clean");
+  assert.equal(cleanFourHex.powDifficulty, "00ffff");
+  assert.equal(cleanFourHex.powHexLen, 4);
+  assert.equal(cleanFourHex.modelMatch, "match");
+
+  const warnPow = evaluateDegrade({ powDifficulty: "000fff", reqModel: "gpt-5", runModel: "gpt-5" });
+  assert.equal(warnPow.status, "warn");
+  assert.equal(warnPow.powHexLen, 3);
+  assert.equal(warnPow.modelMatch, "match");
+
+  const dirtyIp = evaluateDegrade({ powDifficulty: "000032", reqModel: "gpt-5", runModel: "gpt-5" });
+  assert.equal(dirtyIp.status, "degraded");
+  assert.equal(dirtyIp.powHexLen, 2);
+  assert.equal(dirtyIp.powValue, 50);
+
+  const autoDowngraded = evaluateDegrade({ powDifficulty: "07a120", reqModel: "auto", runModel: "gpt-5-mini" });
+  assert.equal(autoDowngraded.status, "degraded");
+  assert.equal(autoDowngraded.modelMatch, "routed");
+
+  const routed = evaluateDegrade({ powDifficulty: "07a120", reqModel: "gpt-5", runModel: "gpt-5-mini" });
   assert.equal(routed.status, "degraded");
   assert.equal(routed.modelMatch, "routed");
 
-  const dirtyIp = evaluateDegrade({ powDifficulty: "0fffff", reqModel: "gpt-5", runModel: "gpt-5" });
-  assert.equal(dirtyIp.status, "degraded");
+  const explicitMini = evaluateDegrade({ powDifficulty: "07a120", reqModel: "gpt-5-mini", runModel: "gpt-5-mini" });
+  assert.equal(explicitMini.status, "clean");
+  assert.equal(explicitMini.modelMatch, "match");
 });
 
 test("computeBadge follows deterministic priority table", () => {
