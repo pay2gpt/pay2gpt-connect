@@ -82,6 +82,9 @@
   "error_challenge": {
     "message": "chatgpt.com sekmesindeki doğrulamayı tamamlayıp tekrar deneyin."
   },
+  "error_workspace": {
+    "message": "Şu anda bir çalışma alanındasınız. E-posta değiştirmeden açık chatgpt.com sekmesinde Personal alanına geçip tekrar deneyin."
+  },
   "error_incomplete": {
     "message": "Session eksikti. chatgpt.com'u yenileyip tekrar deneyin."
   },

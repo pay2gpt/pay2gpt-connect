@@ -82,6 +82,9 @@
   "error_challenge": {
     "message": "Completa la verificación en la pestaña de chatgpt.com y vuelve a intentarlo."
   },
+  "error_workspace": {
+    "message": "Estás en un espacio de trabajo. No hace falta cambiar de correo: vuelve a Personal en la pestaña abierta de chatgpt.com e inténtalo de nuevo."
+  },
   "error_incomplete": {
     "message": "La Session estaba incompleta. Recarga chatgpt.com y vuelve a intentarlo."
   },

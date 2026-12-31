@@ -82,6 +82,9 @@
   "error_challenge": {
     "message": "أكمل التحقق في تبويب chatgpt.com ثم حاول مجددًا."
   },
+  "error_workspace": {
+    "message": "أنت داخل مساحة عمل حاليًا. لا حاجة لتغيير البريد: بدّل إلى Personal في تبويب chatgpt.com المفتوح ثم حاول مجددًا."
+  },
   "error_incomplete": {
     "message": "الجلسة غير مكتملة. أعد تحميل chatgpt.com وحاول مجددًا."
   },

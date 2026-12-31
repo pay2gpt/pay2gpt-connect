@@ -82,6 +82,9 @@
   "error_challenge": {
     "message": "Rond de controle af op het chatgpt.com-tabblad en probeer het opnieuw."
   },
+  "error_workspace": {
+    "message": "Je zit in een workspace. Ander e-mailadres is niet nodig: schakel in het geopende tabblad chatgpt.com terug naar Personal en probeer opnieuw."
+  },
   "error_incomplete": {
     "message": "De Session was onvolledig. Herlaad chatgpt.com en probeer het opnieuw."
   },

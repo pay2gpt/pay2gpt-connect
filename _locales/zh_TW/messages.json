@@ -82,6 +82,9 @@
   "error_challenge": {
     "message": "在開啟的 chatgpt.com 頁面完成驗證，再試一次。"
   },
+  "error_workspace": {
+    "message": "目前在工作區，無需換信箱：請在剛開啟的 chatgpt.com 頁面切回 Personal（個人空間）後重試。"
+  },
   "error_incomplete": {
     "message": "Session 不完整，重新整理 chatgpt.com 後再試。"
   },

@@ -100,7 +100,13 @@
         toastMoved: "已更新对话分组",
         creditsLabel: "CR",
         unlimited: "无限",
-        working: "处理中..."
+        working: "处理中...",
+        wsPromptTitle: "Pay2GPT · 当前在工作区",
+        wsPromptBodyAuto: "无需换邮箱。切回 Personal（个人空间）后会自动继续连接订单。",
+        wsPromptBodyManual: "无需换邮箱。切回 Personal（个人空间）后再点击获取 Session。",
+        wsPromptSwitchBtn: "一键切回 Personal 个人空间",
+        wsPromptSwitching: "正在切回 Personal…",
+        wsPromptFallback: "也可以直接点击页面左下角菜单手动切回 Personal。"
       }
     : {
         ipClean: "Clean IP",
@@ -172,7 +178,13 @@
         toastMoved: "Folder updated",
         creditsLabel: "CR",
         unlimited: "∞",
-        working: "Working..."
+        working: "Working...",
+        wsPromptTitle: "Pay2GPT · Workspace active",
+        wsPromptBodyAuto: "No need to change emails. Switch back to Personal space and connection will resume automatically.",
+        wsPromptBodyManual: "No need to change emails. Switch back to Personal space, then get your Session again.",
+        wsPromptSwitchBtn: "Switch to Personal space",
+        wsPromptSwitching: "Switching to Personal…",
+        wsPromptFallback: "You can also switch manually via the bottom-left workspace menu."
       };
 
   // ============================================================================
@@ -1431,6 +1443,85 @@
     .toast.error {
       background: #dc2626;
     }
+
+    /* Origin-side workspace -> Personal context switch prompt */
+    .ws-prompt {
+      position: fixed;
+      top: 58px;
+      right: 16px;
+      width: 316px;
+      background: #ffffff;
+      color: #09090b;
+      border: 1px solid #e4e4e7;
+      border-radius: 14px;
+      padding: 13px 14px;
+      box-shadow: 0 14px 36px rgba(9, 9, 11, 0.16);
+      pointer-events: auto;
+      z-index: 310;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ws-prompt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ws-prompt-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #09090b;
+    }
+    .ws-prompt-body {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #3f3f46;
+    }
+    .ws-prompt-hint {
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #71717a;
+    }
+    .ws-prompt-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 9px;
+      background: #09090b;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .ws-prompt-btn:hover:not(:disabled) {
+      background: #27272a;
+    }
+    .ws-prompt-btn:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+    .ws-prompt-close {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #71717a;
+      font-size: 16px;
+      line-height: 1;
+      padding: 2px 4px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    .ws-prompt-close:hover {
+      background: #f4f4f5;
+      color: #09090b;
+    }
   `;
 
   shadow.innerHTML = `
@@ -1461,6 +1552,15 @@
       </div>
     </div>
     <div id="toast" class="toast hidden"></div>
+    <div id="ws-prompt" class="ws-prompt hidden" role="dialog" aria-live="polite">
+      <div class="ws-prompt-head">
+        <div class="ws-prompt-title"><span class="brand-dot"></span><span>${escapeHtml(T.wsPromptTitle)}</span></div>
+        <button id="ws-prompt-close" class="ws-prompt-close" type="button" aria-label="${escapeHtml(T.close)}">×</button>
+      </div>
+      <p id="ws-prompt-body" class="ws-prompt-body"></p>
+      <button id="ws-prompt-switch" class="ws-prompt-btn hidden" type="button">${escapeHtml(T.wsPromptSwitchBtn)}</button>
+      <p class="ws-prompt-hint">${escapeHtml(T.wsPromptFallback)}</p>
+    </div>
   `;
 
   const elHudWrap = shadow.getElementById("hud-wrap");
@@ -1478,6 +1578,43 @@
   const elQueueInput = shadow.getElementById("queue-input");
   const elQueueAddBtn = shadow.getElementById("queue-add-btn");
   const elToast = shadow.getElementById("toast");
+  const elWsPrompt = shadow.getElementById("ws-prompt");
+  const elWsPromptBody = shadow.getElementById("ws-prompt-body");
+  const elWsPromptSwitch = shadow.getElementById("ws-prompt-switch");
+  const elWsPromptClose = shadow.getElementById("ws-prompt-close");
+  let wsTargetPersonalId = null;
+
+  const ACCOUNT_UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+  function showWorkspacePrompt({ personalAccountId = null, autoResume = false } = {}) {
+    mountHost();
+    wsTargetPersonalId =
+      typeof personalAccountId === "string" && ACCOUNT_UUID_RE.test(personalAccountId.trim())
+        ? personalAccountId.trim()
+        : null;
+    elWsPromptBody.textContent = autoResume ? T.wsPromptBodyAuto : T.wsPromptBodyManual;
+    elWsPromptSwitch.textContent = T.wsPromptSwitchBtn;
+    elWsPromptSwitch.disabled = false;
+    elWsPromptSwitch.classList.toggle("hidden", !wsTargetPersonalId);
+    elWsPrompt.classList.remove("hidden");
+  }
+
+  function dismissWorkspacePrompt() {
+    wsTargetPersonalId = null;
+    elWsPrompt.classList.add("hidden");
+  }
+
+  elWsPromptClose.addEventListener("click", dismissWorkspacePrompt);
+  elWsPromptSwitch.addEventListener("click", () => {
+    if (!wsTargetPersonalId || !ACCOUNT_UUID_RE.test(wsTargetPersonalId)) return;
+    elWsPromptSwitch.disabled = true;
+    elWsPromptSwitch.textContent = T.wsPromptSwitching;
+    // Origin-side context switch inside the user's own browser (same IP, device, and cookie jar).
+    const cookieAttrs = "; path=/; SameSite=Lax; Secure";
+    document.cookie = `_account=${wsTargetPersonalId}; domain=.chatgpt.com${cookieAttrs}`;
+    document.cookie = `_account=${wsTargetPersonalId}${cookieAttrs}`;
+    window.location.assign("https://chatgpt.com/");
+  });
 
   function mountHost() {
     if (!host.isConnected && document.documentElement) {
@@ -2838,6 +2975,21 @@
       if (message.type === "chat:export") {
         exportCurrentConversation(message.format || "markdown").then(sendResponse);
         return true;
+      }
+
+      if (message.type === "workspace:prompt") {
+        showWorkspacePrompt({
+          personalAccountId: message.personalAccountId || null,
+          autoResume: Boolean(message.autoResume)
+        });
+        sendResponse({ ok: true });
+        return false;
+      }
+
+      if (message.type === "workspace:dismiss") {
+        dismissWorkspacePrompt();
+        sendResponse({ ok: true });
+        return false;
       }
 
       return false;

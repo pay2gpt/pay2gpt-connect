@@ -82,6 +82,9 @@
   "error_challenge": {
     "message": "Terminez la vérification dans l’onglet chatgpt.com, puis réessayez."
   },
+  "error_workspace": {
+    "message": "Vous êtes dans un espace de travail. Pas besoin de changer d’e-mail : repassez sur Personal dans l’onglet chatgpt.com ouvert puis réessayez."
+  },
   "error_incomplete": {
     "message": "La Session était incomplète. Rechargez chatgpt.com et réessayez."
   },

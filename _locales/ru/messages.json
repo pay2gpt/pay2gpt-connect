@@ -82,6 +82,9 @@
   "error_challenge": {
     "message": "Пройдите проверку на вкладке chatgpt.com и повторите."
   },
+  "error_workspace": {
+    "message": "Вы в рабочем пространстве. Менять почту не нужно: переключитесь на Personal в открытой вкладке chatgpt.com и повторите попытку."
+  },
   "error_incomplete": {
     "message": "Сессия неполная. Обновите chatgpt.com и повторите."
   },

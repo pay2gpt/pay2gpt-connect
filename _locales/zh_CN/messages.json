@@ -82,6 +82,9 @@
   "error_challenge": {
     "message": "在打开的 chatgpt.com 页面完成验证，再试一次。"
   },
+  "error_workspace": {
+    "message": "当前在工作区，无需换邮箱：请在刚打开的 chatgpt.com 页面切回 Personal（个人空间）后重试。"
+  },
   "error_incomplete": {
     "message": "Session 不完整，刷新 chatgpt.com 后再试。"
   },

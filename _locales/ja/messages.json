@@ -82,6 +82,9 @@
   "error_challenge": {
     "message": "chatgpt.com のタブで確認を済ませてから、もう一度お試しください。"
   },
+  "error_workspace": {
+    "message": "ワークスペースが表示されています。別メールは不要です。開いた chatgpt.com で Personal（個人スペース）に切り替えて再試行してください。"
+  },
   "error_incomplete": {
     "message": "Session が不完全です。chatgpt.com を再読み込みしてもう一度お試しください。"
   },

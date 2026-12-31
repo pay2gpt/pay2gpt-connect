@@ -82,6 +82,9 @@
   "error_challenge": {
     "message": "Schließe die Prüfung im chatgpt.com-Tab ab und versuche es erneut."
   },
+  "error_workspace": {
+    "message": "Du befindest dich in einem Workspace. Keine neue E-Mail nötig: Wechsle im geöffneten chatgpt.com-Tab zurück zu Personal und versuche es erneut."
+  },
   "error_incomplete": {
     "message": "Die Session war unvollständig. Lade chatgpt.com neu und versuche es erneut."
   },
