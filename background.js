@@ -10,7 +10,9 @@ import {
   parseUsageSnapshot,
   evaluateDegrade,
   computeBadge,
-  normalizeVault
+  normalizeVault,
+  isWorkspaceSession,
+  findPersonalAccountId
 } from "./lib/domain.js";
 import { getUiLanguage, isZhLocale, msg } from "./lib/i18n.js";
 
@@ -183,22 +185,32 @@ async function registerContextMenus() {
 
 // --- One-click Session reading + auto-resume ---
 
-// { ok: true, session: "<JSON>", email } or { ok: false, error: "signed_out" | "incomplete" | "challenge" | "failed", autoResuming?: true }.
+// { ok: true, session: "<JSON>", email } or { ok: false, error: "signed_out" | "workspace" | "incomplete" | "challenge" | "failed", autoResuming?: true, personalAccountId?: string | null }.
 async function getSession({ autoResume = false, requestId = null, orderTabId = null } = {}) {
   const { tab, created } = await chatgptTab();
   try {
     const answer = await readSession(tab.id);
-    if (answer.error === "challenge" || answer.error === "signed_out") {
-      // The buyer has to do something on chatgpt.com: pass the check or sign in. Show them the page.
+    if (answer.error === "challenge" || answer.error === "signed_out" || answer.error === "workspace") {
+      // The buyer has to do something on chatgpt.com: pass the check, sign in, or switch back to Personal space.
       await showChatgpt(tab);
+      if (answer.error === "workspace") {
+        chrome.tabs
+          .sendMessage(tab.id, {
+            type: "workspace:prompt",
+            personalAccountId: answer.personalAccountId || null,
+            autoResume: Boolean(autoResume && orderTabId)
+          })
+          .catch(() => {});
+      }
       if (autoResume && orderTabId) {
-        armAutoResume({ orderTabId, chatgptTabId: tab.id, requestId });
+        armAutoResume({ orderTabId, chatgptTabId: tab.id, requestId, workspacePrompted: answer.error === "workspace" });
         return { ...answer, autoResuming: true };
       }
       return answer;
     }
 
     if (answer.ok) {
+      chrome.tabs.sendMessage(tab.id, { type: "workspace:dismiss" }).catch(() => {});
       const refreshPromise = refreshDashboard({ allowBackgroundTab: false, preferredTabId: tab.id }).catch(() => {});
       if (created) {
         refreshPromise.finally(() => chrome.tabs.remove(tab.id).catch(() => {}));
@@ -214,13 +226,14 @@ async function getSession({ autoResume = false, requestId = null, orderTabId = n
   }
 }
 
-function armAutoResume({ orderTabId, chatgptTabId, requestId }) {
+function armAutoResume({ orderTabId, chatgptTabId, requestId, workspacePrompted = false }) {
   clearAutoResume();
 
   const state = {
     orderTabId,
     chatgptTabId,
     requestId,
+    workspacePrompted,
     startedAt: Date.now(),
     checking: false,
     intervalId: null,
@@ -273,11 +286,25 @@ async function checkAutoResume() {
   try {
     const answer = await readSession(state.chatgptTabId);
     if (autoResumeState !== state) return;
+    if (answer?.error === "workspace") {
+      if (!state.workspacePrompted) {
+        state.workspacePrompted = true;
+        chrome.tabs
+          .sendMessage(state.chatgptTabId, {
+            type: "workspace:prompt",
+            personalAccountId: answer.personalAccountId || null,
+            autoResume: true
+          })
+          .catch(() => {});
+      }
+      return;
+    }
     if (!answer?.ok || !answer.session) return;
 
     const { orderTabId, chatgptTabId, requestId } = state;
     clearAutoResume();
 
+    chrome.tabs.sendMessage(chatgptTabId, { type: "workspace:dismiss" }).catch(() => {});
     await chrome.tabs
       .sendMessage(orderTabId, {
         type: "session:resumed",
@@ -342,7 +369,35 @@ async function readSession(tabId) {
           cache: "no-store",
           headers: { accept: "application/json" }
         });
-        return { status: response.status, text: await response.text() };
+        const text = await response.text();
+        let accountsMap = null;
+        const trimmed = text.trim();
+        if (trimmed.startsWith("{")) {
+          try {
+            const parsed = JSON.parse(trimmed);
+            const structure = typeof parsed?.account?.structure === "string"
+              ? parsed.account.structure.trim().toLowerCase()
+              : "";
+            const plan = String(parsed?.account?.planType || "").trim().toLowerCase();
+            const isWorkspace = (structure && structure !== "personal") || plan === "team" || plan === "business" || plan === "enterprise" || plan === "edu";
+            if (isWorkspace && typeof parsed?.accessToken === "string" && parsed.accessToken) {
+              const checkRes = await fetch("/backend-api/accounts/check/v4-2023-04-27?timezone_offset_min=0", {
+                credentials: "include",
+                cache: "no-store",
+                headers: { accept: "application/json", authorization: `Bearer ${parsed.accessToken}` }
+              }).catch(() => null);
+              if (checkRes?.ok) {
+                const checkJson = await checkRes.json().catch(() => null);
+                if (checkJson?.accounts && typeof checkJson.accounts === "object") {
+                  accountsMap = checkJson.accounts;
+                }
+              }
+            }
+          } catch {
+            // Parsed again below for strict validation.
+          }
+        }
+        return { status: response.status, text, accountsMap };
       } catch (error) {
         return { error: String(error?.message || error) };
       }
@@ -364,6 +419,14 @@ async function readSession(tabId) {
   const email = data?.user?.email;
   if (!data.accessToken || !email) return { ok: false, error: "signed_out" };
   if (!data.sessionToken) return { ok: false, error: "incomplete" };
+  if (isWorkspaceSession(data)) {
+    return {
+      ok: false,
+      error: "workspace",
+      email,
+      personalAccountId: findPersonalAccountId(read.accountsMap)
+    };
+  }
 
   delete data.WARNING_BANNER;
   return { ok: true, session: JSON.stringify(data), email };

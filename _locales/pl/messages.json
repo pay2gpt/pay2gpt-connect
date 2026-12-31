@@ -82,6 +82,9 @@
   "error_challenge": {
     "message": "Dokończ weryfikację na karcie chatgpt.com i spróbuj ponownie."
   },
+  "error_workspace": {
+    "message": "Jesteś w przestrzeni roboczej. Nie musisz zmieniać e-maila: przełącz się na Personal na otwartej karcie chatgpt.com i spróbuj ponownie."
+  },
   "error_incomplete": {
     "message": "Session była niepełna. Odśwież chatgpt.com i spróbuj ponownie."
   },

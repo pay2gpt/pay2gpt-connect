@@ -82,6 +82,9 @@
   "error_challenge": {
     "message": "Conclua a verificação na aba do chatgpt.com e tente de novo."
   },
+  "error_workspace": {
+    "message": "Você está em um workspace. Não precisa trocar de e-mail: volte para Personal na aba aberta do chatgpt.com e tente novamente."
+  },
   "error_incomplete": {
     "message": "A Session veio incompleta. Recarregue o chatgpt.com e tente de novo."
   },

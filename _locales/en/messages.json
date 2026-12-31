@@ -82,6 +82,9 @@
   "error_challenge": {
     "message": "Finish the check on the chatgpt.com tab, then try again."
   },
+  "error_workspace": {
+    "message": "You are in a workspace. No need to change emails: switch back to Personal in the bottom-left of chatgpt.com and try again."
+  },
   "error_incomplete": {
     "message": "The Session was incomplete. Reload chatgpt.com and try again."
   },

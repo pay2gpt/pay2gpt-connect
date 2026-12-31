@@ -7,7 +7,9 @@ import {
   computeBadge,
   choosePrimaryAction,
   formatCountdown,
-  normalizeVault
+  normalizeVault,
+  isWorkspaceSession,
+  findPersonalAccountId
 } from "../lib/domain.js";
 
 test("parseAccountSnapshot extracts personal Plus subscription without retaining tokens", () => {
@@ -174,4 +176,36 @@ test("formatCountdown and normalizeVault behave predictably", () => {
   });
   assert.equal(vault.folders.length, 1);
   assert.deepEqual(vault.folders[0].chatIds, ["a", "b"]);
+});
+
+test("isWorkspaceSession detects Team/Business/Enterprise workspace sessions and accepts Personal", () => {
+  assert.equal(isWorkspaceSession({ account: { id: "c1cc2213-5a3b-409d-b8f6-82cf4264a638", planType: "team", structure: "workspace" } }), true);
+  assert.equal(isWorkspaceSession({ account: { id: "c1cc2213-5a3b-409d-b8f6-82cf4264a638", planType: "enterprise" } }), true);
+  assert.equal(isWorkspaceSession({ account: { id: "c37a9365-7397-4cba-a635-adb87ff393f4", planType: "free", structure: "personal" } }), false);
+  assert.equal(isWorkspaceSession({ account: { id: "c37a9365-7397-4cba-a635-adb87ff393f4", planType: "plus", structure: "personal" } }), false);
+  assert.equal(isWorkspaceSession(null), false);
+});
+
+test("findPersonalAccountId locates the active personal UUID alongside a deactivated workspace", () => {
+  const accountsMap = {
+    "c1cc2213-5a3b-409d-b8f6-82cf4264a638": {
+      account: { account_id: "c1cc2213-5a3b-409d-b8f6-82cf4264a638", structure: "workspace", plan_type: "team", is_deactivated: true }
+    },
+    "c37a9365-7397-4cba-a635-adb87ff393f4": {
+      account: { account_id: "c37a9365-7397-4cba-a635-adb87ff393f4", structure: "personal", plan_type: "free", is_deactivated: false }
+    },
+    default: {
+      account: { account_id: "c37a9365-7397-4cba-a635-adb87ff393f4", structure: "personal", plan_type: "free", is_deactivated: false }
+    }
+  };
+  assert.equal(findPersonalAccountId(accountsMap), "c37a9365-7397-4cba-a635-adb87ff393f4");
+
+  assert.equal(findPersonalAccountId({
+    "c1cc2213-5a3b-409d-b8f6-82cf4264a638": {
+      account: { account_id: "c1cc2213-5a3b-409d-b8f6-82cf4264a638", structure: "workspace", plan_type: "team", is_deactivated: false }
+    }
+  }), null);
+  assert.equal(findPersonalAccountId({
+    default: { account: { account_id: "c37a9365-7397-4cba-a635-adb87ff393f4", structure: "personal", is_deactivated: true } }
+  }), null);
 });
