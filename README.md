@@ -29,14 +29,25 @@ All permissions are Manifest V3 zero-warning permissions beyond the existing `ch
 | `alarms` | Periodic local refresh of quota/expiry badge when a `chatgpt.com` tab is open |
 | `activeTab` + `contextMenus` | On-demand summarize/translate/explain of the active webpage or YouTube video without `<all_urls>` |
 
-## Develop & Test
+## Develop, Test & Release
 
 ```sh
-node --test test/*.test.js   # run pure domain, exporter, manifest & locale tests
+node --test test/*.test.js   # run pure domain, exporter, manifest, locale & release CLI tests
 scripts/build.sh             # build dist/pay2gpt-connect-<version>.zip and dist/dev
 ```
 
 Load `dist/dev` from `chrome://extensions` -> Developer mode -> Load unpacked. Never upload `dist/dev`.
+
+### Chrome Web Store CLI (`scripts/cws.mjs`)
+
+Uses Chrome Web Store API v2 with zero static keys via `gcloud` Service Account impersonation (`cws-publisher@bytecozy-ci-2026.iam.gserviceaccount.com`), or `CWS_SERVICE_ACCOUNT_JSON` / `CWS_SERVICE_ACCOUNT_FILE` in CI:
+
+```sh
+./scripts/cws.mjs status                 # check live published & review status
+./scripts/cws.mjs release patch --dry-run # preview next patch release
+./scripts/cws.mjs release patch          # test -> bump -> build -> git tag/push -> upload -> submit
+./scripts/cws.mjs cancel                 # cancel a pending review submission
+```
 
 ## License
 
